@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitap Clicks – Capturing Campus Life</title>
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#161616;--line:#262626;--text:#f5f5f5;--mute:#a3a3a3;--red:#e50914}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.brand img{width:40px;height:40px;border-radius:50%}
+.links{display:flex;gap:18px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.links a:hover{color:#fff}
+.hero{text-align:center;padding:70px 0 50px;background:radial-gradient(circle at 50% 0,#2a0508 0,var(--bg) 60%)}
+.hero img{width:190px;height:190px;border-radius:50%;border:4px solid var(--red);box-shadow:0 0 50px rgba(229,9,20,.35)}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin-top:22px;font-weight:900}
+.hero h1 span{color:var(--red)}
+.hero p{color:var(--mute);max-width:600px;margin:10px auto 24px}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:700;border:2px solid var(--red);transition:.2s;cursor:pointer}
+.btn.fill{background:var(--red)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(229,9,20,.4)}
+section{padding:56px 0}
+h2{font-size:1.8rem;margin-bottom:6px}
+h2::before{content:"";display:inline-block;width:6px;height:1.4rem;background:var(--red);margin-right:10px;vertical-align:-3px;border-radius:3px}
+.sub{color:var(--mute);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:.2s}
+.card:hover{border-color:var(--red);transform:translateY(-3px)}
+.card h3{margin-bottom:6px}
+.card p{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:11px;padding:2px 10px;border-radius:99px;background:rgba(229,9,20,.15);color:#ff6b73;margin-bottom:8px;font-weight:700}
+/* colour hunt */
+.hunt{border-radius:22px;padding:36px;border:1px solid #3a1014;background:linear-gradient(135deg,#1c0608,#0f0f0f 55%,#111);position:relative;overflow:hidden}
+.hunt::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#e50914,#ff8a00,#ffd400,#2ecc71,#1e90ff,#8e44ad)}
+.badge{display:inline-block;background:var(--red);font-size:12px;font-weight:800;padding:4px 14px;border-radius:99px;letter-spacing:1px;margin-bottom:12px}
+.hunt h2::before{display:none}
+.hunt h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+.cols{display:grid;grid-template-columns:280px 1fr;gap:30px;margin-top:20px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.links{display:none}.poster{max-width:320px;margin:0 auto}}
+.poster img{width:100%;border-radius:14px;border:1px solid #3a1014;box-shadow:0 10px 40px rgba(229,9,20,.25);cursor:zoom-in}
+.facts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px}
+.hunt ol{padding-left:20px;color:#ddd}
+.hunt li{margin:6px 0}
+.facts{display:grid;gap:12px}
+.fact{background:rgba(255,255,255,.05);border-radius:12px;padding:14px 16px}
+.fact b{display:block;font-size:1.3rem}
+.fact small{color:var(--mute)}
+.count{display:flex;gap:10px;margin:18px 0}
+.count div{background:#000;border:1px solid var(--line);border-radius:10px;padding:8px 14px;text-align:center;min-width:64px}
+.count b{font-size:1.5rem;display:block;color:var(--red)}
+.count small{color:var(--mute);font-size:11px}
+/* papers */
+.paper{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.paper .btn{padding:8px 16px;font-size:13px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ph{cursor:zoom-in;aspect-ratio:4/3;border-radius:12px;background:var(--card);border:1px dashed #444;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;text-align:center;padding:10px;overflow:hidden}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.vid{aspect-ratio:16/9}
+.vids video{width:100%;border-radius:12px;background:#000;max-height:520px}
+.cap{font-size:13px;color:var(--mute);margin-top:6px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+.vid iframe{width:100%;height:100%;border:0;border-radius:12px}
+.social{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.connect{text-align:center;background:var(--card);border-radius:22px;padding:44px 20px;border:1px solid var(--line)}
+footer{text-align:center;color:var(--mute);padding:30px 20px;border-top:1px solid var(--line);font-size:14px}
+
+/* ===== v3: fonts, 3D, intro, mess ===== */
+body{font-family:'Outfit',system-ui,sans-serif}
+h1,h2,.brand,.badge,.mcard h3,.itag{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:1.5px;font-weight:400}
+h2{font-size:2.5rem;line-height:1.1}.hunt h2{font-size:clamp(2rem,5vw,3.2rem)}.hero h1{font-size:clamp(3rem,10vw,6rem);letter-spacing:4px}
+.brand{font-size:1.5rem}
+body.lock{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:900px;overflow:hidden;transition:opacity .8s,transform .9s,visibility .9s}
+#intro.out{opacity:0;transform:scale(2.4);visibility:hidden}
+#intro::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:flash 2.4s 1.3s both;pointer-events:none}
+#intro img{width:min(62vw,300px);border-radius:50%;animation:reveal 2.2s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 80px rgba(229,9,20,.5)}
+.ring{position:absolute;width:300px;height:300px;border:2px solid var(--red);border-radius:50%;opacity:0;animation:ping 2.2s ease-out infinite}.ring.r2{animation-delay:1.1s}
+.itag{margin-top:26px;font-size:1.3rem;color:#ddd;opacity:0;animation:tag 1.6s 1.6s forwards}
+#skip{position:absolute;bottom:28px;right:28px;background:none;border:1px solid #444;color:#aaa;padding:6px 16px;border-radius:99px;cursor:pointer;font:inherit}
+@keyframes reveal{0%{opacity:0;transform:rotateY(-200deg) scale(.15);filter:blur(22px) brightness(3)}60%{opacity:1;transform:rotateY(12deg) scale(1.12);filter:blur(0)}100%{opacity:1;transform:rotateY(0) scale(1)}}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@keyframes flash{0%{opacity:0}8%{opacity:.85}100%{opacity:0}}
+@keyframes tag{0%{opacity:0;letter-spacing:1px}100%{opacity:1;letter-spacing:8px}}
+.hero{perspective:1000px;overflow:hidden}
+.hero .wrap{transition:transform .1s,opacity .1s}
+.logo3d{display:inline-block;transition:transform .15s;transform-style:preserve-3d}
+.hero img{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
+.rv{opacity:0;transform:perspective(900px) rotateX(16deg) translateY(50px) scale(.94);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.card,.ph,.mcard,.fact{transition:transform .15s,border-color .2s;will-change:transform}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;margin:0 10px 14px 0}
+.seg button{background:none;border:0;color:var(--mute);font:inherit;font-weight:700;padding:9px 20px;border-radius:99px;cursor:pointer}
+.seg button.on{background:var(--red);color:#fff;box-shadow:0 4px 18px rgba(229,9,20,.45)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;position:relative;scrollbar-width:thin}
+.days button{flex:0 0 auto;width:54px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:8px 0;font:inherit;font-weight:800;cursor:pointer;font-size:1.1rem}
+.days small{display:block;font-size:10px;color:var(--mute);font-weight:500}
+.days button.on{background:var(--red);border-color:var(--red)}.days button.on small{color:#fff}
+.mhead{margin:6px 0 16px;font-size:1.15rem;font-weight:700}.mhead span{color:var(--red)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;perspective:1000px}
+.mcard{background:linear-gradient(160deg,#1d1d1d,#121212);border:1px solid var(--line);border-radius:18px;padding:20px;animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+.mcard:nth-child(2){animation-delay:.1s}.mcard:nth-child(3){animation-delay:.2s}.mcard:nth-child(4){animation-delay:.3s}
+.mcard:hover{border-color:var(--red)}
+.mcard h3{font-size:1.7rem;color:var(--red);margin-bottom:8px}
+.mcard ul{list-style:none}.mcard li{padding:5px 0 5px 12px;border-left:3px solid #2b2b2b;font-size:14px;color:#ddd;margin:3px 0}
+.mcard li.nv{border-color:#e50914;background:rgba(229,9,20,.08)}.mcard li.vg{border-color:#2ecc71}
+.legend{font-size:12px;color:var(--mute);margin-top:14px}
+@keyframes pop{0%{opacity:0;transform:rotateX(-30deg) translateY(30px) scale(.9)}100%{opacity:1;transform:none}}
+#lb{flex-direction:column;overflow:hidden;touch-action:none}
+#lb img{max-width:92%;max-height:84%;transition:transform .15s;animation:zin .5s cubic-bezier(.2,.8,.2,1);cursor:grab;user-select:none}
+@keyframes zin{0%{opacity:0;transform:perspective(800px) rotateY(40deg) scale(.4)}100%{opacity:1}}
+.lbtn{position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:2}
+.lbtn button{width:44px;height:44px;border-radius:50%;border:1px solid #555;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
+/* ===== v4: responsive, pro polish, more motion ===== */
+html{scroll-padding-top:72px}
+body{overflow-x:hidden}
+@media(min-width:1400px){.wrap{max-width:1240px}}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#e50914,#ff8a00,#ffd400);z-index:60}
+#top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer;z-index:40;opacity:0;transform:translateY(20px) scale(.6);pointer-events:none;transition:.35s;box-shadow:0 6px 20px rgba(229,9,20,.5)}
+#top.show{opacity:1;transform:none;pointer-events:auto}
+#burger{display:none;background:none;border:1px solid var(--line);color:#fff;font-size:22px;width:44px;height:44px;border-radius:12px;cursor:pointer}
+.links a{position:relative;padding:4px 0;transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--red);transition:width .3s}
+.links a:hover::after,.links a.act::after{width:100%}.links a.act{color:#fff}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 20% 30%,rgba(229,9,20,.28),transparent 40%),radial-gradient(circle at 80% 65%,rgba(255,138,0,.16),transparent 40%);animation:drift 12s ease-in-out infinite alternate;pointer-events:none}
+.hero .wrap{position:relative}
+@keyframes drift{to{transform:translate(4%,6%) scale(1.15)}}
+.hero h1 span{animation:glow 2.5s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 8px rgba(229,9,20,.3)}to{text-shadow:0 0 30px rgba(229,9,20,.9)}}
+.hero p,.hero .btn{animation:rise .9s backwards}.hero p{animation-delay:.2s}.hero .btn{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.btn{position:relative;overflow:hidden}
+.btn.fill::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:130%}}
+.ticker{overflow:hidden;background:var(--red);padding:10px 0;white-space:nowrap}
+.track{display:inline-flex;gap:50px;animation:marq 28s linear infinite;font-weight:700;letter-spacing:.5px;font-size:14px}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.hunt::before{background-size:200% 100%;animation:slide 4s linear infinite}
+@keyframes slide{to{background-position:200% 0}}
+.badge{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,9,20,.7)}100%{box-shadow:0 0 0 14px rgba(229,9,20,0)}}
+.poster img{animation:float 6s ease-in-out infinite}
+.count div:last-child b{animation:tickp 1s infinite}
+@keyframes tickp{50%{transform:scale(1.18)}}
+.rv h2::before{height:0;transition:height .8s .3s}.rv.in h2::before{height:1.4rem}
+.rv.in .grid>*,.rv.in .gal>*,.rv.in .vids>*{animation:rise .7s backwards}
+.grid>:nth-child(2),.gal>:nth-child(2){animation-delay:.08s!important}.grid>:nth-child(3),.gal>:nth-child(3){animation-delay:.16s!important}
+.grid>:nth-child(4),.gal>:nth-child(4){animation-delay:.24s!important}.gal>:nth-child(5){animation-delay:.32s!important}.gal>:nth-child(6){animation-delay:.4s!important}.gal>:nth-child(n+7){animation-delay:.48s!important}
+.mcard{animation-fill-mode:backwards}
+.mcard li{animation:slide2 .5s backwards}.mcard li:nth-child(2){animation-delay:.05s}.mcard li:nth-child(3){animation-delay:.1s}.mcard li:nth-child(4){animation-delay:.15s}.mcard li:nth-child(n+5){animation-delay:.2s}
+@keyframes slide2{from{opacity:0;transform:translateX(-18px)}}
+.days button{transition:.2s}.days button:hover{transform:translateY(-4px);border-color:var(--red)}
+.seg button{transition:.25s}
+.ph img{transition:transform .7s}.ph:hover img{transform:scale(1.12)}
+.paper:hover h3{color:var(--red)}
+.social .btn{animation:bob 3s ease-in-out infinite}.social .btn:nth-child(2){animation-delay:.5s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.connect{background:radial-gradient(circle at 50% 0,#2a0508,var(--card) 70%)}
+footer{text-align:left;background:#060606}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px;padding-bottom:22px}
+.fgrid b{display:block;color:#fff;margin-bottom:8px}.fgrid a{display:block;padding:3px 0;transition:.2s}.fgrid a:hover{color:#fff;transform:translateX(5px)}
+.fgrid p{margin-top:8px;font-size:14px}.copy{text-align:center;border-top:1px solid var(--line);padding-top:18px;font-size:13px}
+@media(max-width:820px){
+  #burger{display:block}
+  .links{display:flex!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(10,10,10,.98);padding:6px 20px 16px;gap:0;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);border-bottom:1px solid var(--line);z-index:-1}
+  .links.open{transform:none}
+  .links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+}
+@media(max-width:600px){
+  section{padding:38px 0}
+  h2{font-size:2rem}.hunt h2{font-size:1.9rem}
+  .hero{padding:44px 0 36px}.hero img{width:150px;height:150px}.hero h1{letter-spacing:2px}
+  .hunt{padding:20px 16px;border-radius:16px}
+  .count{flex-wrap:wrap;gap:8px}.count div{min-width:58px;padding:6px 10px}
+  .fact b{font-size:1.05rem}
+  .btn{padding:11px 20px}
+  .paper{flex-direction:column;align-items:flex-start}
+  .gal{grid-template-columns:repeat(2,1fr);gap:8px}
+  .vids{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:1fr}
+  .seg{display:flex;margin-right:0}.seg button{flex:1;padding:9px 8px;font-size:14px}
+  .connect{padding:30px 14px}.connect h2{font-size:1.6rem!important}
+  .fgrid{grid-template-columns:1fr}
+  #lb img{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* overflow fixes */
+.wrap,.hunt,.cols>*,.mcard,.card{min-width:0}
+.mcard li,.fact,.card p,.hunt p{overflow-wrap:anywhere}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mgrid{grid-template-columns:minmax(0,1fr)}.hunt h2{overflow-wrap:anywhere}}
+
+html,body,section,header,footer{overflow-x:clip}
+/* ===== v6: Shawarma Hub pop-up ad ===== */
+#ad{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);overflow:hidden}
+#ad.show{display:flex;animation:fadein .5s}
+@keyframes fadein{from{opacity:0}}
+.adbox{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:center;max-width:920px;width:100%;max-height:94vh;overflow:auto;padding:26px;border-radius:26px;background:linear-gradient(145deg,#2a1204,#120905 60%,#1d0b04);border:2px solid #ff9f1c;box-shadow:0 0 70px rgba(255,140,0,.45);animation:adin .9s cubic-bezier(.2,.9,.2,1.1)}
+@keyframes adin{from{opacity:0;transform:perspective(900px) rotateX(-55deg) scale(.4) translateY(120px)}}
+.adx{position:absolute;top:10px;right:12px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid #ff9f1c;background:rgba(0,0,0,.6);color:#fff;font-size:18px;cursor:pointer;transition:.2s}.adx:hover{background:#ff9f1c;color:#000;transform:rotate(90deg)}
+.adp{position:relative;transition:transform .15s}
+.adp img{width:100%;display:block;border-radius:16px;animation:glowp 2.6s ease-in-out infinite alternate}
+@keyframes glowp{from{box-shadow:0 0 14px rgba(255,140,0,.35)}to{box-shadow:0 0 44px rgba(255,140,0,.9)}}
+.steam{position:absolute;top:-8px;width:34px;height:60px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.55),transparent 70%);filter:blur(7px);opacity:0;animation:steam 3.2s infinite}
+.steam:nth-of-type(1){left:28%}.steam:nth-of-type(2){left:48%;animation-delay:1.1s}.steam:nth-of-type(3){left:66%;animation-delay:2s}
+@keyframes steam{0%{transform:translateY(20px) scaleX(1);opacity:0}30%{opacity:.7}100%{transform:translateY(-80px) scaleX(1.9);opacity:0}}
+.adinfo .tag{background:rgba(255,159,28,.2);color:#ffb347}
+.adinfo h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.2rem);line-height:1;letter-spacing:2px}
+.adinfo h3 em{display:block;font-style:normal;color:#ff9f1c;font-size:.55em;letter-spacing:4px}
+.tagline{font-weight:800;font-size:1.15rem;margin:10px 0 2px;background:linear-gradient(90deg,#ff9f1c,#ffd400,#ff9f1c);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 3s linear infinite}
+.hft{color:#bbb;font-size:14px;margin-bottom:12px;letter-spacing:2px}
+.amenu{list-style:none;margin:0 0 12px}.amenu li{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:15px;animation:slide2 .5s backwards}
+.amenu li:nth-child(2){animation-delay:.1s}.amenu li:nth-child(3){animation-delay:.2s}.amenu li:nth-child(4){animation-delay:.3s}.amenu li:nth-child(5){animation-delay:.4s}.amenu li:nth-child(6){animation-delay:.5s}
+.amenu li::after{content:"";order:1;flex:1;border-bottom:1px dotted #666}.amenu b{order:2;color:#ffb347}
+.combos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.combos div{background:linear-gradient(145deg,#ffe3b3,#ffc46b);color:#2a1204;border-radius:14px;padding:10px;text-align:center;font-weight:700;font-size:13px;line-height:1.3}
+.combos strong{display:block;font-size:1.5rem;color:#c1121f}
+.adtime{font-size:14px;color:#ddd;margin-bottom:14px}
+.ordb{background:linear-gradient(90deg,#ff9f1c,#e50914);border-color:#ff9f1c;font-size:1.1rem;padding:14px 30px;animation:bounce 1.5s infinite}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.fx span{position:absolute;bottom:-12%;animation:fup linear infinite;will-change:transform}
+@keyframes fup{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(-118vh) rotate(540deg);opacity:0}}
+.fx .sp{width:5px;height:5px;border-radius:50%;background:#ffb347;box-shadow:0 0 10px #ff8c00}
+.roll{position:absolute;bottom:10px;left:-60px;font-size:36px;z-index:1;animation:roll 7s linear infinite;pointer-events:none}
+@keyframes roll{to{left:105%;transform:rotate(900deg)}}
+#adchip{position:fixed;left:14px;bottom:18px;z-index:40;border:0;border-radius:99px;padding:11px 18px;background:linear-gradient(90deg,#ff9f1c,#e50914);color:#fff;font:inherit;font-weight:800;cursor:pointer;display:none;box-shadow:0 6px 24px rgba(255,140,0,.55);animation:pulse 2s infinite}
+#adchip.show{display:block}#adchip span{display:inline-block;animation:wig 1.6s infinite}
+@keyframes wig{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@media(max-width:700px){.adbox{grid-template-columns:1fr;padding:16px;gap:14px}.adp{max-width:210px;margin:0 auto}.combos{grid-template-columns:1fr 1fr}#adchip{padding:9px 14px;font-size:13px}}
+/* ===== v7: background music ===== */
+#music{position:fixed;right:18px;bottom:76px;width:46px;height:46px;border-radius:50%;border:1px solid #555;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:14px 0;z-index:40;cursor:pointer;transition:.3s}
+#music i{width:4px;height:6px;background:#aaa;border-radius:2px;transition:background .3s}
+#music:not(.on)::after{content:"";position:absolute;left:8px;top:22px;width:30px;height:2px;background:#aaa;transform:rotate(-45deg)}
+#music.on{border-color:var(--red);box-shadow:0 0 18px rgba(229,9,20,.5)}
+#music.on i{background:var(--red);animation:eq 1s ease-in-out infinite}
+#music.on i:nth-child(2){animation-delay:.2s}#music.on i:nth-child(3){animation-delay:.4s}#music.on i:nth-child(4){animation-delay:.6s}
+@keyframes eq{0%,100%{height:5px}50%{height:18px}}
+/* ===== v8: drone video + embedded 3D tour ===== */
+.dronebox video{width:100%;display:block;border-radius:20px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(229,9,20,.18);background:#000;max-height:76vh}
+.tour3d{position:relative;height:min(72vh,640px);min-height:380px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0a0e1a}
+.tour3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tourcover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(circle at 30% 20%,rgba(88,196,255,.22),transparent 45%),radial-gradient(circle at 75% 80%,rgba(229,9,20,.28),transparent 45%),#0a0e1a;background-size:140% 140%;animation:drift2 10s ease-in-out infinite alternate}
+@keyframes drift2{to{background-position:100% 100%}}
+.tc-ico{font-size:3.4rem;animation:float 4s ease-in-out infinite}
+.tourcover h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(2.4rem,6vw,3.6rem);letter-spacing:3px;line-height:1.1}
+.tourcover p{color:var(--mute);margin:8px auto 20px;max-width:520px}
+.tourcover code{background:#000;padding:2px 6px;border-radius:6px;color:#ffb454}
+.tfs{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid #555;background:rgba(0,0,0,.7);color:#fff;font-size:18px;cursor:pointer}
+.tfs:hover{background:var(--red);border-color:var(--red)}
+.legend a{color:#ff6b73;text-decoration:underline}
+@media(max-width:600px){.tour3d{height:72vh;min-height:420px}.tfs{display:none!important}}
+</style>
+</head>
+<body>
+<div id="intro"><div class="ring"></div><div class="ring r2"></div><img src="images/logo.png" alt="Vitap Clicks"><div class="itag">CAPTURING CAMPUS LIFE</div><button id="skip">Skip ›</button></div>
+
+<div id="bar"></div><button id="top" aria-label="Back to top">↑</button>
+<audio id="bgm" src="audio/bg-music.mp3" loop preload="auto"></audio><button id="music" aria-label="Toggle background music" title="Play music"><i></i><i></i><i></i><i></i></button>
+<nav><div class="wrap">
+  <a href="#home" class="brand"><img src="images/logo.png" alt="Vitap Clicks logo">VITAP CLICKS</a>
+  <div class="links" id="navlinks">
+    <a href="#colour-hunt">Colour Hunt</a><a href="#mess">Mess Menu</a><a href="#events">Events</a><a href="#updates">Updates</a>
+    <a href="#papers">Question Papers</a><a href="#gallery">Gallery</a><a href="#campus3d">3D Tour</a><a href="#connect">Connect</a>
+  </div>
+  <button id="burger" aria-label="Menu">☰</button>
+</div></nav>
+
+<header class="hero" id="home"><div class="wrap">
+  <div class="logo3d" id="logo3d"><img src="images/logo.png" alt="Vitap Clicks logo"></div>
+  <h1>VITAP <span>CLICKS</span></h1>
+  <p>Capturing Every Moment, Sharing Every Update! ❤️<br>Events, question papers, campus updates, photos and videos – all in one place.</p>
+  <a class="btn fill" href="#colour-hunt">📸 Join Colour Hunt</a>
+  <a class="btn" href="#connect">Stay Connected</a>
+</div></header>
+<div class="ticker"><div class="track"><span>📸 Colour Hunt registrations open till 13 Dec</span><span>🍽️ Daily mess menu · LH &amp; MH</span><span>📚 Previous question papers</span><span>🌅 Campus photos &amp; videos</span><span>❤️ Capturing Campus Life</span><span>📸 Colour Hunt registrations open till 13 Dec</span><span>🍽️ Daily mess menu · LH &amp; MH</span><span>📚 Previous question papers</span><span>🌅 Campus photos &amp; videos</span><span>❤️ Capturing Campus Life</span></div></div>
+
+<!-- COLOUR HUNT -->
+<section id="colour-hunt"><div class="wrap">
+  <div class="hunt">
+    <span class="badge">🔥 UPCOMING EVENT</span>
+    <h2>📸🌈 VITAP CLICKS Presents – Colour Hunt Contest!</h2>
+    <p class="sub" style="margin:8px 0 0">Are you ready to explore colours through your camera? 📷✨</p>
+    <div class="count" id="count"></div>
+    <div class="cols">
+      <div class="poster"><img src="images/colour-hunt-poster.jpg" alt="Colour Hunt contest poster" data-zoom></div>
+      <div>
+        <h3 style="margin-bottom:8px">How to Participate</h3>
+        <ol>
+          <li>Register for the contest by filling out the Google Form.</li>
+          <li>We will assign you a specific colour.</li>
+          <li>Capture 6 amazing photographs featuring the assigned colour.</li>
+          <li>Submit your photographs.</li>
+          <li>Our team will select the best entries and announce the winners! 🏆</li>
+        </ol>
+        <p style="margin:18px 0;color:var(--mute)">🎨 See the world in a different colour!<br>📸 Let your creativity speak through your lens.</p>
+        <a class="btn fill" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfgfUnOQTgov3uTJJhD-vwJmwV6DnXFdS9Uw72ud4GQjmEfUQ/viewform?usp=dialog">📝 Register Here</a>
+        <div class="facts">
+          <div class="fact"><b>💰 ₹10 only</b><small>Entry fee</small></div>
+          <div class="fact"><b>🏆 3 Winners</b><small>Selected by our team</small></div>
+          <div class="fact"><b>📅 Nov 23 – Dec 13, 2026</b><small>Registration &amp; contest dates</small></div>
+          <div class="fact"><b>Organised by VITAP CLICKS</b><small>Capturing Campus Life ❤️</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- MESS -->
+<section id="mess"><div class="wrap">
+  <h2>🍽️ Mess Menu · November 2026</h2><p class="sub">Choose your hostel, menu type and date.</p>
+  <div class="seg" id="hostelSeg"><button data-h="LH" class="on">👩 Girls · LH</button><button data-h="MH">👨 Boys · MH</button></div>
+  <div class="seg" id="typeSeg"><button data-t="reg" class="on">Veg &amp; Non-Veg</button><button data-t="spl">Special</button></div>
+  <div class="days" id="days"></div>
+  <div class="mhead" id="mhead"></div>
+  <div class="mgrid" id="mgrid"></div>
+  <p class="legend">🟥 Non-veg item &nbsp; 🟩 Veg item &nbsp;·&nbsp; Quantities may vary. LH = Ladies Hostel, MH = Men's Hostel.</p>
+</div></section>
+
+<!-- EVENTS -->
+<section id="events"><div class="wrap">
+  <h2>Events</h2><p class="sub">Event details and announcements.</p>
+  <div class="grid" id="eventGrid"></div>
+</div></section>
+
+<!-- UPDATES -->
+<section id="updates"><div class="wrap">
+  <h2>College Updates</h2><p class="sub">Latest news and notices from VIT-AP.</p>
+  <div class="grid" id="updateGrid"></div>
+</div></section>
+
+<!-- PAPERS -->
+<section id="papers"><div class="wrap">
+  <h2>Previous Question Papers</h2><p class="sub">Open the Google Drive folders below.</p>
+  <div class="grid" id="paperGrid"></div>
+  <h2 style="margin-top:50px">Exam Paper Blueprints</h2><p class="sub">Blueprints / pattern for exam papers.</p>
+  <div class="grid" id="bpGrid"></div>
+</div></section>
+
+<!-- GALLERY -->
+<section id="gallery"><div class="wrap">
+  <h2>Campus Photos</h2><p class="sub">Pictures of our university.</p>
+  <div class="gal" id="gal"></div>
+  <h2 style="margin-top:50px">Campus Videos</h2><p class="sub">Videos from events and campus life.</p>
+  <div class="vids" id="vids"></div>
+</div></section>
+
+<!-- CONNECT -->
+<section id="connect"><div class="wrap">
+  <div class="connect">
+    <h2 style="font-size:2rem">Don't miss a single update.<br>Stay connected with us! ❤️</h2>
+    <p class="sub" style="margin:12px 0 24px">VITAP CLICKS – Capturing Every Moment, Sharing Every Update! ❤️</p>
+    <div class="social">
+      <a class="btn fill" target="_blank" rel="noopener" href="https://www.instagram.com/vitap_clicks?avpt=ajJsdDJjOXYwM3Fh">📷 Instagram</a>
+      <a class="btn fill" target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029VbDrB679WtC76KARTK2M">📲 WhatsApp Channel</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- DRONE SHOT -->
+<section id="drone"><div class="wrap">
+  <h2>🚁 Campus Drone Shot</h2><p class="sub">VIT-AP campus from the sky.</p>
+  <div class="dronebox"><video id="droneV" src="videos/campus-drone.mp4" controls muted loop playsinline preload="metadata"></video></div>
+</div></section>
+
+<!-- 3D CAMPUS TOUR -->
+<section id="campus3d"><div class="wrap">
+  <h2>🧭 3D Campus Tour</h2><p class="sub">An animated 3D fly-through of the campus. Drag to look around, search any building, plan walking routes or switch between day and night.</p>
+  <div class="tour3d" id="tour3d">
+    <div class="tourcover" id="tourcover"><div>
+      <div class="tc-ico">🧭</div><h3>VIT-AP in 3D</h3>
+      <p id="tourmsg">Guided tour · Search places · Walking routes · Day / Night</p>
+      <button class="btn fill" id="tourgo">▶ Start 3D Tour</button>
+    </div></div>
+    <button class="tfs" id="tfs" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+  </div>
+  <p class="legend">Unofficial student-built 3D map using OpenStreetMap data (© OpenStreetMap contributors). Building heights are approximate. <a href="campus-tour/index.html?noabout=1" target="_blank" rel="noopener">Open in a new tab ↗</a></p>
+</div></section>
+
+<!-- SHAWARMA HUB AD -->
+<div id="ad" aria-hidden="true" role="dialog" aria-label="Shawarma Hub by SRN"><div class="fx" id="adfx"></div><div class="roll">🌯</div>
+ <div class="adbox"><button class="adx" id="adx" aria-label="Close">✕</button>
+  <div class="adp"><div class="steam"></div><div class="steam"></div><div class="steam"></div><img src="images/shawarma-hub.jpg" alt="Shawarma Hub by SRN menu"></div>
+  <div class="adinfo"><span class="tag">🔥 NOW AT VIT AP</span>
+   <h3>Shawarma Hub<em>by SRN</em></h3>
+   <p class="tagline">Shawarma That Hits Different.</p><p class="hft">HOT • FRESH • TASTY</p>
+   <ul class="amenu"><li>Chicken Shawarma<b>₹109</b></li><li>Peri Peri<b>₹130</b></li><li>Cheese Shawarma<b>₹150</b></li><li>Chicken Special<b>₹159</b></li><li>Lays Shawarma<b>₹160</b></li><li>Double Chicken<b>₹260</b></li></ul>
+   <div class="combos"><div>👥 Friends Combo<br>5 Classic Chicken Shawarma<strong>₹499</strong></div><div>🎉 Party Combo<br>10 + 1 FREE<strong>₹1090</strong></div></div>
+   <p class="adtime">📍 VIT AP &nbsp;·&nbsp; ⏰ 4pm to 9pm</p>
+   <a class="btn fill ordb" target="_blank" rel="noopener" href="https://shawarma-hub-srn.onrender.com/">🌯 Order Now</a>
+  </div></div></div>
+<button id="adchip"><span>🌯</span> Shawarma Hub</button>
+
+<div id="lb"><div class="lbtn"><button data-z="1" title="Zoom in">＋</button><button data-z="-1" title="Zoom out">－</button><button data-z="0" title="Reset">⟲</button><button data-z="x" title="Close">✕</button></div><img alt=""></div>
+<footer><div class="wrap fgrid">
+  <div><div class="brand"><img src="images/logo.png" alt="">VITAP CLICKS</div><p>Capturing Campus Life ❤️<br>Events, papers, updates and memories from VIT-AP.</p></div>
+  <div><b>Explore</b><a href="#colour-hunt">Colour Hunt</a><a href="#mess">Mess Menu</a><a href="#papers">Question Papers</a><a href="#gallery">Gallery</a><a href="#drone">Drone Shot</a><a href="#campus3d">3D Campus Tour</a></div>
+  <div><b>Follow us</b><a target="_blank" rel="noopener" href="https://www.instagram.com/vitap_clicks?avpt=ajJsdDJjOXYwM3Fh">Instagram</a><a target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029VbDrB679WtC76KARTK2M">WhatsApp Channel</a></div>
+</div><p class="copy">© 2026 VITAP CLICKS · All rights reserved</p></footer>
+
+<script>
+/* ====== EDIT YOUR CONTENT HERE ====== */
+const EVENTS=[
+  {tag:"Upcoming",title:"Colour Hunt Contest",date:"Nov 23 – Dec 13, 2026",desc:"Capture 6 photos in your assigned colour. ₹10 entry, 3 winners.",link:"#colour-hunt",btn:"View details"},
+  {tag:"Drive",title:"Events Drive Folder",desc:"Open the Drive folder for event photos, details and updates.",link:"https://drive.google.com/drive/folders/17o4qir8WhRfWJpaSAXk2OOnj8SMvrzvr",btn:"Open Drive"},
+  // {tag:"Event",title:"Event name",date:"Date",desc:"Short description",link:"https://...",btn:"Know more"},
+];
+const UPDATES=[
+  {tag:"Update",title:"Welcome to Vitap Clicks",date:"2026",desc:"Follow our Instagram and WhatsApp channel for the latest college updates."},
+  {tag:"Drive",title:"Updates Drive Folder",desc:"Latest updates and announcements, all in one Drive folder.",link:"https://drive.google.com/drive/folders/17o4qir8WhRfWJpaSAXk2OOnj8SMvrzvr",btn:"Open Drive"},
+  // add more updates here
+];
+const PAPERS=[
+  {title:"MGT1040",desc:"CAT 1, CAT 2 & ongoing FAT question papers",link:"https://drive.google.com/drive/folders/15oJYBFKk2tbP7lYYswFu8FKWNPAML1e2"},
+  {title:"DSA",desc:"CAT 1, CAT 2 & ongoing FAT question papers",link:"https://drive.google.com/drive/folders/1-f7Yx9UYZf0evpuq6EPss_J2BZKUo3Lj"},
+  {title:"Ongoing FAT Q.P",desc:"Ongoing FAT question papers",link:"https://drive.google.com/drive/folders/1MpxUX2eRZWjl-Ybzd6HtEiWqf2mLUv5J"},
+  {tag:"Main Drive",title:"All Resources Folder",desc:"Main Vitap Clicks Drive folder",link:"https://drive.google.com/drive/folders/184kchN02420MYyRj7iDcvTImni9krMzO"},
+  {tag:"1st Year Students",title:"CAT-1",desc:"1st year CAT-1 question papers",link:"https://drive.google.com/drive/folders/1gTLKvxNK7mEMZtkVo7ZzPn0zsTdSCgye"},
+  {tag:"1st Year Students",title:"CAT-2",desc:"1st year CAT-2 question papers",link:"https://drive.google.com/drive/folders/1nz1LfKt4UuR0T8zeUKwMZlkvt2nZjdtZ"},
+  {tag:"1st Year Students",title:"FAT – Last Sem",desc:"Last semester FAT question papers",link:"https://drive.google.com/drive/folders/1Q8sFLeM1TbgdLdnHipECByoXz7pY_2_6"},
+  {tag:"1st Year Students",title:"FAT – Ongoing",desc:"Ongoing FAT question papers",link:"https://drive.google.com/drive/folders/1Yl--jb6k5TcOs4XUUo40BmtmTZJDLmWH"},
+  {tag:"1st Year Students",title:"PYQs",desc:"Previous year question papers",link:"https://drive.google.com/drive/folders/1KVYT5j5flxyyo5evYK72JvmLD-TxcSQP"},
+];
+const BLUEPRINTS=[
+  {tag:"1st Year Students",title:"Exam Blueprints",desc:"Blueprints of the exam papers",link:"https://drive.google.com/drive/folders/1hlyJIWQX70c5iESWYfPXOk4f7Iz-NFrV",btn:"Open Drive"},
+  // {title:"Subject – CAT 1 Blueprint",desc:"Module-wise marks distribution",link:"https://drive.google.com/..."},
+];
+/* Photos: put files in the images/ folder and add {src,cap} here */
+const PHOTOS=[
+  {src:"images/new-1.jpg",cap:"Lantern-lit walkway"},
+  {src:"images/new-2.jpg",cap:"Lanterns in a line"},
+  {src:"images/new-3.jpg",cap:"Lanterns & fairy lights"},
+  {src:"images/new-4.jpg",cap:"Fiery sunset sky"},
+  {src:"images/new-5.jpg",cap:"Golden evening over the hostel"},
+  {src:"images/campus-1.jpg",cap:"Campus night lights"},
+  {src:"images/campus-2.jpg",cap:"Colourful campus evening"},
+  {src:"images/campus-3.jpg",cap:"Lit-up avenue"},
+  {src:"images/campus-4.jpg",cap:"Ganesh celebrations"},
+  {src:"images/campus-5.jpg",cap:"Sunset at VIT-AP"},
+  {src:"images/campus-6.jpg",cap:"Moonrise over the blocks"},
+  {src:"images/campus-7.jpg",cap:"Tricolour over campus"},
+];
+/* Videos: .mp4 files in videos/ folder, or YouTube embed links */
+const VIDEOS=[
+  {src:"videos/campus-video-1.mp4",cap:"Campus video"},
+  {src:"videos/campus-video-2.mp4",cap:"Campus video 2"},
+  {src:"videos/campus-video-3.mp4",cap:"Campus video 3"},
+  {src:"videos/campus-video-4.mp4",cap:"Campus video 4"},
+  // YouTube: {src:"https://www.youtube.com/embed/VIDEO_ID",cap:"Title"},
+];
+/* ==================================== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const card=(o,btn)=>`<div class="card">${o.tag?`<span class="tag">${esc(o.tag)}</span>`:''}<h3>${esc(o.title)}</h3>${o.date?`<p>📅 ${esc(o.date)}</p>`:''}<p>${esc(o.desc||'')}</p>${o.link?`<p style="margin-top:12px"><a class="btn" style="padding:8px 16px;font-size:13px" ${o.link.startsWith('#')?'':'target="_blank" rel="noopener"'} href="${esc(o.link)}">${esc(o.btn||btn)}</a></p>`:''}</div>`;
+const empty=t=>`<div class="card"><p>${t}</p></div>`;
+
+$('eventGrid').innerHTML=EVENTS.map(e=>card(e,'Know more')).join('');
+$('updateGrid').innerHTML=UPDATES.map(e=>card(e,'Read more')).join('');
+$('paperGrid').innerHTML=PAPERS.map(p=>`<div class="card paper"><div>${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>📄 ${esc(p.title)}</h3><p>${esc(p.desc)}</p></div><a class="btn fill" target="_blank" rel="noopener" href="${esc(p.link)}">Open Drive</a></div>`).join('');
+$('bpGrid').innerHTML=BLUEPRINTS.length?BLUEPRINTS.map(b=>card(b,'Open')).join(''):empty('Blueprints coming soon. Add them in the BLUEPRINTS list.');
+$('gal').innerHTML=PHOTOS.map(p=>`<figure><div class="ph"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.cap||'Campus photo')}" data-zoom></div>${p.cap?`<figcaption class="cap">${esc(p.cap)}</figcaption>`:''}</figure>`).join('');
+$('vids').innerHTML=VIDEOS.map(v=>`<div>${/\.(mp4|webm|mov)$/i.test(v.src)?`<video controls preload="metadata" playsinline src="${esc(v.src)}"></video>`:`<div class="vid"><iframe src="${esc(v.src)}" allowfullscreen loading="lazy"></iframe></div>`}${v.cap?`<p class="cap">${esc(v.cap)}</p>`:''}</div>`).join('');
+
+const MENU={"LH":{"reg":[{"b":["Vegetable Semiya Bath","Mix veg Parotha","Coconut Chutney","Brown Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (NV)"],"l":["Onion Lemon Salad","Pulka","Tomato Dal","Chicken Salna (NV) & Mirchi Ka Salan (Veg)","Hyderabadi Chicken Dum Biryani (NV)","Hyderabadi Paneer Dum Biryani (Veg)","Pepper Garlic Rasam","Onion Raitha","White Rice","Gongura Pachadi","Basundhi (60ml)","Lemon water with Sabja Seeds"],"s":["Chocolate Eggless Cake 2no","GingerTea/Coffee/Milk"],"d":["Carrot Cucumbar Salad","Methi Chapathi","Ragi Idly","Coconut Chutney","Mix Veg Sambar","White Rice","Palak Dal","Aloo Gobi Capsicum Masala","Musk Melon Cut Fruit","Buttermilk","Mango Pickle","Milk, Coffee Powder"]},{"b":["Poori ( 3Pic )","Vegetable Upma","Black Channa Masala","Peanut Chutney","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Masala Omlette"],"l":["Carrot Beetroot Salad","Pulka","White Rice","Dal Fry","Tomato Rasam","Tamarind Rice","Drumstick Tomato Curry","Potato Varuval","Fryums","Thick Curd","kothimira Chutney","Semiya Payasam","Lemon Water with Sabja Seeds"],"s":["Ragada Panipoori","Elachi Tea/Coffee/Milk"],"d":["Vegetable Salad","Lacha Paratha","White Rice","Beerakai Papu","Rasam","Bagara Rice","Chettinad Chicken Curry","Kolalapudi Paneer Curry","Fruit Custard (apple, pomagranate & Black grape)","Lemon Pickle","Milk, Coffee Powder"]},{"b":["Roasted Masala Idly","Tomato Bath","Dry Red Chilli Coconut Chutney","Sambar","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Scrambled egg"],"l":["Tossed Vegetable Salad (Carrot, Cucumber, Green Gram, peanuts etc...)","Methi Roti","White Rice","Dal Bukhara","Bisibellebath","Mixed Veg Gravy","Garlic Rasam","Beetroot Channa Poriyal","Chips","podina Pachdi","Lemon Water With Sabja seeds"],"s":["Dry Maggi","MasalaTea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Phulka","White Rice","Dal Tadka","Sambaar","Ragi Idly","Peanut chutney","Curd","Kamala Orange","Pickle","Milk, Coffee Powder"]},{"b":["Masala Dosa","Bhopali Poha","Sambar","Coconut Chutney","Brown Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (N)"],"l":["Onions & Lemon Salad","Palak Roti","White Rice","Amaranthus Dal","Bhagara Rice","Hyderabadi Chicken Curry ( NV )","Shahi Paneer ( Veg )","Vegetable Jalfrezi","Pepper Rasam","Papad","Lemon Water With Sabja seeds","Badusha"],"s":["Pav Bhaji","Mint Chutney","Tea/Coffee/Milk"],"d":["Vegetable Salad","Chapathi","White Rice","Tomato Dal","Drumstick Sambar","Sooji Upma, Coconut Chutney","Bottle Guard Tomato Stir Fry","Soya Chunks Masala","Butter Milk","Green Grapes","Lemon Pickle","Milk + Cofee Powder"]},{"b":["Chole bhatura","Vegetable Semiya Kitchadi","Coconut Chutney","Chole Curry","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Egg Burji (N)"],"l":["Carrot & Cucumber Salad","Pulka","White Rice","Sorrel Leaves Dal (Gongura Pappu)","Drumstick Brinjal Sambar","Pudina Rice","Guthi Vankaya Curry","Finger Fryums","Lassi","Potlakaya Perugu Chutney","Ghee + Podi"],"s":["Sweet Corn Masala","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Pulka","White Rice","Pesara Pappu","Radish Sambar","Karam Dosa (2 Pcs Thin), Coconut Chutney","Dondakaya Fry","Pine Apple Cut Fruit","Tomato Pickle","Milk + Cofee Powder"]},{"b":["Aloo Parotha","Vegetable Moong dalia","Peanut Chutney","Sambar","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (N)"],"l":["Kachumbar Salad","Butter RotI","Methi Dal","White Rice","Mix Veg Sambar","Coconut Rice","Meal Mekar Curry","Papad","Dosakai Pachadi","Purnalu (Sweet)","Kala Jamun lemon water with sabja seeds"],"s":["Vada Pav","Mint Chutney","lemon Tea + sabja"],"d":["Onions & Lemon Salad","Lacha Paratha","White Rice","Pesara Pappu","Mix Veg Sambar","Garlic Chicken Curry (NV)","Paneer Lababdar (Veg)","Tomato Peas Capsicum Masala","Thick Curd","Pappaya Cut Fruit","Mango Pickle","Milk + Cofee Powder"]},{"b":["Idly","Podi Dosa (Thin)","Mint Chutney","Tomato chutney","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Egg Pepper Fry"],"l":["Cucumbar Yogurt Salad","Ghee Roti","White Rice","Moongdal tadka","Andhra Style Sambar","Corn Peas Pulao","Bendakai Masala Curry , Khaja","Aloo 65","Fryums","Curd","Tomato Brinjal Pachadi","Lemon Water With Sabja seeds"],"s":["Aloo Peas Samosa","Tomato Sauce","Ginger tea / Coffee / Milk"],"d":["Carrot & Cucumber Salad","Roti","White Rice","Dal Maharani","Bendakaya (Bhindi) Pulusu","Vegetable Fried Rice, Gobhi Manchuria, Tomato Sauce","Cabbage Beans Poriyal","Water Melon Cut Fruit","Red Chilli Pickle","Milk + Cofee Powder"]},{"b":["Panner Parotha","Vegetable Moong Dalia","Peanut Chutney","Sambar","Brown Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (NV)"],"l":["Onion Lemon Salad","Phulka","Dal Lahsuni (Garlic Dal)","White Rice","Garlic Rasam","Chicken Fry peice Biryani &Chicken Salna","Chatpata Paneer Biryani & Mirchi Ka salana","Onion Raitha","Gongura Pachadi","Ice Cream ( Not Frozen Desert )","Lemon water with Sabja seeds"],"s":["Pappadi Chat with sev","Green Chutney & Kattamitta Sauce","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Chapathi","White Rice","Tomato Dal","Rasam","Broken Wheat Rava Upma, Coconut Chutney","Bottle Guard Chana Dal Fry","Aloo Mutter Curry","Butter Milk","Mixed Fruit (Pomegranate, Pine Apple, Green grapes)","Lemon Pickle","Milk + Cofee Powder"]},{"b":["Porri","Tomato Bath","Aloo Masala","Coconut Chutney","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Masala Omlette"],"l":["Cucumbar carrot Salad","roti","White Rice","Palak Dal","Corriander Rasam","Karvepaku karam Rice","Raw banana Poriyal","Aloo Tomato Curry","Fryums","Thick Curd","Dosakaya mukkala Pachadi","Lemon Water With Sabja seeds","Ravva Kesari"],"s":["Black Channa Sundal with Onion Tomato","MasalaTea/Coffee/Milk"],"d":["Onions & Lemon Salad","Lacha Paratha","White Rice","Pesara Pappu","Mix Veg Sambar","Garlic Chicken Curry (Non-Veg)","Paneer Lababdar (Veg)","Tomato Peas Capsicum Masala","Kamala Orange","Mango Pickle","Milk + Cofee Powder"]},{"b":["Onion Dosa","Veg Poha","Carrot Beans Sambar","coconut chuttney","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Scrambled Egg (NV)"],"l":["Lacha salad","Roti","White Rice","Dal Tadka","Pachi pulusu","Mudhapappu","Lemon Rice","Bendi Pakoda","Fryums","Lemon Water With Sabja seeds","Mango Pickle+Ghee+Podi","dondakaya pachadi"],"s":["Dal Kachori","Mint Chutney & Kattamitta Chutney","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Chapathi","White Rice","Palak Dal","Brinjal Sambar","Ghee Rice","Crispy Dragon Potato","Vegetable Kolhapuri","Green Grapes","Pickle","Milk + Cofee Powder","Butter Milk"]},{"b":["IDLY","( Urid Dhal) Medhu Vada (3Pic)","Coconut chutney","Sambar","Brown Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (NV)"],"l":["Onions & Lemon Salad","Methi Chappati","White Rice","Pesara Pappu","Pine Apple Rasam","Bhagara Rice","Chicken Mughlai (Non-Veg)","Paneer Butter Masala (Veg)","Ladies Finger Boiled Fry","Fryums","Gongura Chutney","Bread Halwa","Lemon water with Sabja seeds"],"s":["Chatkedar Corn","Lemon Sauce","Elachi Tea/Coffee/Milk"],"d":["Cucumbar Yogurt Salad","Roti","White Rice","Dal Maharani","Drumstick Sambar","Ghee + Podi + Idly, Coconut Chutney","Tomato Baingan Fry","Thick Curd","Pine Apple Cut Fruit","Red Chilli Pickle","Milk + Cofee Powder"]},{"b":["Veg Uthappam","Idly Upma","Peanut Chutney","Sambar","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Egg Burji (NV)"],"l":["Beetroot & Carrot Salad","Ajwin Roti","White Rice","Yellow Moong Dal","Red Pumkin Sambar","Veg Pulao","Dondakaya Poriyal","Black Channa Curry","Papad","Thick Curd","Tomato Chutney","Lemon water with Sabja seeds"],"s":["Punugulu","Coconut Chutney","Tea/Coffee/Milk"],"d":["Sweet Corn Tossed salad","Pulka","White Rice","DalFry","Radish Sambar","Jeera Rice","Bindi fry","Mix Veg Curry","Musk Melon Cut Fruit","Mango Pickle","Milk + Cofee Powder"]},{"b":["Pesarattu","Sabudana Khichdi","Peanut Chutney","Yerra Karam","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (NV)"],"l":["Sweet Corn Tossed salad","Phulka","White Rice","Menthikura Papu","Pepper Rasam","Jeera Rice","Beetroot White Channa Poriyal","Aloo Mutter Curry","Fryums","Pachi Cobhari Pachadi","Lemon water with Sabja seeds Doodh Peda","Bellam Jelabi"],"s":["Veg Roll","Tomato Sauce","Ginger Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Roti","White Rice","Dal Fry","Beetroot Tomato Rasam","Veg Manchuria, Noodles, Tomato Sauce","Andhra Fish Fry (13) / Chicken Pakoda (27)(NV)","Paneer 65 (13) Baby Corn 65 (27) (Veg)","Black Channa Curry","Butter Milk","Banana","Ginger Pickle","Milk + Cofee Powder"]},{"b":["Uggani (Cut Mirchi Bajji)","Moong Dal Palak Tepla (Hand Made) 2 Pcs","Peanut Chilli Chutney","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Egg Pepper Fry (HV)"],"l":["Beetroot & Carrot Salad","Roti","White Rice","Dal Fry","Vegetable Rice","Ginger Rasam","Veg Kuruma","Cabbage Pakoda","Chips/Fryums/Papad","Thick Curd","Mango Pickle+Ghee+Podi","Lemon water with Sabja seeds Doodh Peda"],"s":["Mangaluru Bonda","Coconut Chutney","Cold Badam milk"],"d":["Veg Cub Salad ( Add Boiled Peanut)","Pulka","White Rice","Pesara Pappu","Radish Sambar","Ragi Idly, Groundnut Chutney","Dondakaya Fry","Vegetable Kurma Gravy","Papaya Cut Fruit","Tomato Pickle","Milk + Cofee Powder"]}],"spl":[{"b":["Vegetable Semiya Bath","Mix veg Parotha","Coconut Chutney","Brown Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Pine Apple Fruit Juice","Corn Flakes","Boiled Egg (NV)","Peanut Sundal (Veg)"],"l":["Onion Lemon Salad","Pulka","Tomato Dal","Chicken Salna (NV) & Mirchi Ka Salan (Veg)","Hyderabadi Chicken Dum Biryani (NV)","Hyderabadi Paneer Dum Biryani (Veg)","Pepper Garlic Rasam","Onion Raitha","White Rice","Gongura Pachadi","Basundhi (60ml)","Lemon water with Sabja Seeds","Makkan peda"],"s":["Chocolate Eggless Cake 2no","GingerTea/Coffee/Milk"],"d":["Carrot Cucumbar Salad","Methi Chapathi","Ragi Idly","Coconut Chutney","Mix Veg Sambar","White Rice","Palak Dal","Aloo Gobi Capsicum Masala","Musk Melon Cut Fruit","Buttermilk","Mango Pickle","Corinder sweet corn soup","Milk, Coffee Powder"]},{"b":["Poori ( 3Pic )","Vegetable Upma","Black Channa Masala","Peanut Chutney","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Masala Omlette","Boiled Soya Chunk Salad (Veg)","Musk Melon Fruit Juice","Muesli"],"l":["Carrot Beetroot Salad","Pulka","White Rice","Dal Fry","Tomato Rasam","Tamarind Rice","Drumstick Tomato Curry","Potato Varuval","Fryums","Thick Curd","kothimira Chutney","Semiya Payasam","Lemon Water with Sabja Seeds"],"s":["Ragada Panipoori","Elachi Tea/Coffee/Milk"],"d":["Vegetable Salad","Lacha Paratha","White Rice","Beerakai Papu","Rasam","Bagara Rice","Chettinad Chicken Curry","Kolalapudi Paneer Curry","Fruit Custard (apple, pomagranate & Black grape)","Lemon Pickle","Milk, Coffee Powder","Mushroom Soup"]},{"b":["Roasted Masala Idly","Tomato Bath","Dry Red Chilli Coconut Chutney","Sambar","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Scrambled egg","Cow Peas Sundal (Veg)","Pomagrante Fruit Juice","Choco"],"l":["Tossed Vegetable Salad (Carrot, Cucumber, Green Gram, peanuts etc...)","Methi Roti","White Rice","Dal Bukhara","Bisibellebath","Mixed Veg Gravy","Garlic Rasam","Beetroot Channa Poriyal","Chips","podina Pachdi","Lemon Water With Sabja seeds","Ghee Mysore Pak"],"s":["Dry Maggi","MasalaTea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Phulka","White Rice","Dal Tadka","Sambaar","Ragi Idly","Peanut chutney","Curd","Kamala Orange","Pickle","Brocli Soup","Milk, Coffee Powder"]},{"b":["Masala Dosa","Bhopali Poha","Sambar","Coconut Chutney","Brown Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (N)","Sweet Potato Salad (Veg)","Apple Fruit Juice","Corn Flakes"],"l":["Onions & Lemon Salad","Palak Roti","White Rice","Amaranthus Dal","Bhagara Rice","Hyderabadi Chicken Curry ( NV )","Shahi Paneer ( Veg )","Vegetable Jalfrezi","Pepper Rasam","Papad","Lemon Water With Sabja seeds","Badusha"],"s":["Pav Bhaji","Mint Chutney","Tea/Coffee/Milk"],"d":["Vegetable Salad","Chapathi","White Rice","Tomato Dal","Drumstick Sambar","Sooji Upma, Coconut Chutney","Bottle Guard Tomato Stir Fry","Soya Chunks Masala","Butter Milk","Green Grapes","Lemon Pickle","Milk + Cofee Powder","Tomato Soup with Roasted Bread"]},{"b":["Chole bhatura","Vegetable Semiya Kitchadi","Coconut Chutney","Chole Curry","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Egg Burji (N)","Boiled Chick Peas Salad (Veg)","Grape Fruit Juice","Muesli"],"l":["Carrot & Cucumber Salad","Pulka","White Rice","Sorrel Leaves Dal (Gongura Pappu)","Drumstick Brinjal Sambar","Pudina Rice","Guthi Vankaya Curry","Finger Fryums","Lassi","Potlakaya Perugu Chutney","Shahi Ki Tukda","Ghee + Podi"],"s":["Sweet Corn Masala","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Pulka","White Rice","Pesara Pappu","Radish Sambar","Karam Dosa (2 Pcs Thin), Coconut Chutney","Dondakaya Fry","Pine Apple Cut Fruit","Tomato Pickle","Milk + Cofee Powder","Veg Clear Soup","Tawa fish fry (5) / Chicken Pepper Fry (19)"]},{"b":["Aloo Parotha","Vegetable Moong dalia","Peanut Chutney","Sambar","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (N)","Boiled Red Rajma Salad (Veg)","Cold Badam Milk","Choco"],"l":["Kachumbar Salad","Butter RotI","Methi Dal","White Rice","Mix Veg Sambar","Coconut Rice","Meal Mekar Curry","Papad","Dosakai Pachadi","Purnalu (Sweet)","Kala Jamun lemon water with sabja seeds"],"s":["Vada Pav","Mint Chutney","lemon Tea + sabja"],"d":["Onions & Lemon Salad","Lacha Paratha","White Rice","Pesara Pappu","Mix Veg Sambar","Garlic Chicken Curry (NV)","Paneer Lababdar (Veg)","Tomato Peas Capsicum Masala","Thick Curd","Pappaya Cut Fruit","Mango Pickle","Milk + Cofee Powder","Mix Veg Raagi Soup"]},{"b":["Idly","Podi Dosa (Thin)","Mint Chutney","Tomato chutney","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Egg Pepper Fry","Ragi Malt (Salt) (Veg)","Orange Fruit Juice","Corn Flakes"],"l":["Cucumbar Yogurt Salad","Ghee Roti","White Rice","Moongdal tadka","Andhra Style Sambar","Corn Peas Pulao","Bendakai Masala Curry , Khaja","Aloo 65","Fryums","Curd","Tomato Brinjal Pachadi","Lemon Water With Sabja seeds","Dal Poli"],"s":["Aloo Peas Samosa","Tomato Sauce","Ginger tea / Coffee / Milk"],"d":["Carrot & Cucumber Salad","Roti","White Rice","Dal Maharani","Bendakaya (Bhindi) Pulusu","Vegetable Fried Rice, Gobhi Manchuria, Tomato Sauce","Cabbage Beans Poriyal","Water Melon Cut Fruit","Red Chilli Pickle","Milk + Cofee Powder","Red Lentil Soup"]},{"b":["Panner Parotha","Vegetable Moong Dalia","Peanut Chutney","Sambar","Brown Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Pine Apple Fruit Juice","Corn Flakes","Boiled Egg (NV)","Peanut Sundal (Veg)"],"l":["Onion Lemon Salad","Phulka","Dal Lahsuni (Garlic Dal)","White Rice","Garlic Rasam","Chicken Fry peice Biryani &Chicken Salna","Chatpata Paneer Biryani & Mirchi Ka salana","Onion Raitha","Gongura Pachadi","Ice Cream ( Not Frozen Desert )","Lemon water with Sabja seeds","Kala jamun"],"s":["Pappadi Chat with sev","Green Chutney & Kattamitta Sauce","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Chapathi","White Rice","Tomato Dal","Rasam","Broken Wheat Rava Upma, Coconut Chutney","Bottle Guard Chana Dal Fry","Aloo Mutter Curry","Butter Milk","Mixed Fruit (Pomegranate, Pine Apple, Green grapes)","Lemon Pickle","Milk + Cofee Powder","Drumstick Soup"]},{"b":["Porri","Tomato Bath","Aloo Masala","Coconut Chutney","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Masala Omlette","Boiled Soya Chunk Salad (Veg)","Musk Melon Fruit Juice","Muesli"],"l":["Cucumbar carrot Salad","roti","White Rice","Palak Dal","Corriander Rasam","Karvepaku karam Rice","Raw banana Poriyal","Aloo Tomato Curry","Fryums","Thick Curd","Dosakaya mukkala Pachadi","Lemon Water With Sabja seeds","Ravva Kesari"],"s":["Black Channa Sundal with Onion Tomato","MasalaTea/Coffee/Milk"],"d":["Onions & Lemon Salad","Lacha Paratha","White Rice","Pesara Pappu","Mix Veg Sambar","Garlic Chicken Curry (Non-Veg)","Paneer Lababdar (Veg)","Tomato Peas Capsicum Masala","Kamala Orange","Mango Pickle","Milk + Cofee Powder","Mix Veg Ragi Soup"]},{"b":["Onion Dosa","Veg Poha","Carrot Beans Sambar","coconut chuttney","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Scrambled Egg (NV)","Cow Peas Sundal (Veg)","Pomagrante Fruit Juice","Choco"],"l":["Lacha salad","Roti","White Rice","Dal Tadka","Pachi pulusu","Mudhapappu","Lemon Rice","Bendi Pakoda","Fryums","Lemon Water With Sabja seeds","Mango Pickle+Ghee+Podi","dondakaya pachadi","Boondi sweet"],"s":["Dal Kachori","Mint Chutney & Kattamitta Chutney","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Chapathi","White Rice","Palak Dal","Brinjal Sambar","Ghee Rice","Crispy Dragon Potato","Vegetable Kolhapuri","Green Grapes","Pickle","Milk + Cofee Powder","Butter Milk","Tomato Macroni Soup"]},{"b":["IDLY","( Urid Dhal) Medhu Vada (3Pic)","Coconut chutney","Sambar","Brown Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (NV)","Sweet Potato Salad (Veg)","Apple Fruit Juice","Corn Flakes"],"l":["Onions & Lemon Salad","Methi Chappati","White Rice","Pesara Pappu","Pine Apple Rasam","Bhagara Rice","Chicken Mughlai (Non-Veg)","Paneer Butter Masala (Veg)","Ladies Finger Boiled Fry","Fryums","Gongura Chutney","Bread Halwa","Lemon water with Sabja seeds"],"s":["Chatkedar Corn","Lemon Sauce","Elachi Tea/Coffee/Milk"],"d":["Cucumbar Yogurt Salad","Roti","White Rice","Dal Maharani","Drumstick Sambar","Ghee + Podi + Idly, Coconut Chutney","Tomato Baingan Fry","Thick Curd","Pine Apple Cut Fruit","Red Chilli Pickle","Milk + Cofee Powder","Veg Manchow Soup"]},{"b":["Veg Uthappam","Idly Upma","Peanut Chutney","Sambar","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Egg Burji (NV)","Boiled Chick Peas Salad (Veg)","Grape Fruit Juice","Muesli"],"l":["Beetroot & Carrot Salad","Ajwin Roti","White Rice","Yellow Moong Dal","Red Pumkin Sambar","Veg Pulao","Dondakaya Poriyal","Black Channa Curry","Papad","Thick Curd","Tomato Chutney","Mothichor Laddu","Lemon water with Sabja seeds"],"s":["Punugulu","Coconut Chutney","Tea/Coffee/Milk"],"d":["Sweet Corn Tossed salad","Pulka","White Rice","DalFry","Radish Sambar","Jeera Rice","Bindi fry","Mix Veg Curry","Chicken Pepper Fry (12) /Tawa fish fry (26)","Musk Melon Cut Fruit","Mango Pickle","Milk + Cofee Powder","Hot Sour Soup"]},{"b":["Pesarattu","Sabudana Khichdi","Peanut Chutney","Yerra Karam","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (NV)","Boiled Red Rajma Salad (Veg)","Cold Badam Milk","Choco"],"l":["Sweet Corn Tossed salad","Phulka","White Rice","Menthikura Papu","Pepper Rasam","Jeera Rice","Beetroot White Channa Poriyal","Aloo Mutter Curry","Fryums","Pachi Cobhari Pachadi","Lemon water with Sabja seeds Doodh Peda","Bellam Jelabi"],"s":["Veg Roll","Tomato Sauce","Ginger Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Roti","White Rice","Dal Fry","Beetroot Tomato Rasam","Veg Manchuria, Noodles, Tomato Sauce","Andhra Fish Fry (13) / Chicken Pakoda (27)(NV)","Paneer 65 (13) Baby Corn 65 (27) (Veg)","Black Channa Curry","Butter Milk","Banana","Ginger Pickle","Milk + Cofee Powder","Creamy Mushroom Soup"]},{"b":["Uggani (Cut Mirchi Bajji)","Moong Dal Palak Tepla (Hand Made) 2 Pcs","Peanut Chilli Chutney","White Bread + Butter + Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Egg Pepper Fry (HV)","Ragi Malt (Salt) (Veg)","Orange Fruit Juice","Corn Flakes"],"l":["Beetroot & Carrot Salad","Roti","White Rice","Dal Fry","Vegetable Rice","Ginger Rasam","Veg Kuruma","Cabbage Pakoda","Chips/Fryums/Papad","Thick Curd","Mango Pickle+Ghee+Podi","Lemon water with Sabja seeds Doodh Peda","Kakinada Kaja ( sweet )"],"s":["Mangaluru Bonda","Coconut Chutney","Cold Badam milk"],"d":["Veg Cub Salad ( Add Boiled Peanut)","Pulka","White Rice","Pesara Pappu","Radish Sambar","Ragi Idly, Groundnut Chutney","Dondakaya Fry","Vegetable Kurma Gravy","Papaya Cut Fruit","Tomato Pickle","Milk + Cofee Powder","Sweet Corn Soup"]}]},"MH":{"reg":[{"b":["Shavige Bath","Paneer Paratha - 2 Pcs Thin","Peanut Chutney","Thick Curd, Mango Pickle","Brown Bread+butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Egg Bhurji (Non-Veg)"],"l":["Onions & Lemon Salad","Chapathi","White Rice","Dal Fry","Chicken Dum Biryani/Paneer Dum Biryani","Chicken Thick Gravy / Hyderabadi Mirchi Ka Salan","Tomato Rasam","Onion Raitha","Triangular Fryums","Mint Lemon Jal Jeera Drink (200 ml)","Fresh Gongura Chutney","Basundhi (60 ml)"],"s":["Cup Cake (Egg Less) 2 Pcs (1), Dahi Puri (8 Pcs), Onions (15, 29)","Masala Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Pulka","White Rice","Pesara Pappu","Radish Sambar","Ragi Idly, Groundnut Chutney","Dondakaya Stir Fry","Vegetable Kurma Gravy","Thick Curd","Papaya Cut Fruit","Tomato Pickle","Milk + Cofee Powder"]},{"b":["Ghee + Veg Pongal","Bhature - 2 Pcs Big","Groundnut Chutney, Sambar","Chole Curry","White Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (Non-Veg)"],"l":["Boiled Chana Salad with Onion & Tomato","Chapathi","White Rice","Palak Dal","Brinjal Sambar","Tomato Rice","Pesara Punugulu Curry (Pakka Andhra Style)","Capsicum Tomato Masala","Fryums","Butter Milk","Sorakaya Perugu Chutney","Jilebi","Ghee + Podi"],"s":["Dry Maggi (Non-Sticky)","Tomato Sauce","Tea/Coffee/Milk"],"d":["Onions & Lemon Salad","Roti","White Rice","Pesara Pappu","Andhra Charu","Bhagara Rice","Hyderabadi Chicken Curry (Non-Veg)","Paneer Butter Masala (Veg)","Ladies Finger Boiled Fry","Thick Curd","Water Melon Cut Fruit","Radish Fresh Chutney","Milk + Cofee Powder"]},{"b":["Onion Dosa (3), Masala Dosa (17) - 2 Pcs Std Size","Vada Pav","Coconut Chutney","Mint Chutney","Brown Bread+Butter+Jam","Ragi Malt with Salt (1 Medium Glass)","Tea/Coffee/Milk","Boiled Egg (Non-Veg)"],"l":["Carrot & Cucumber Salad","Roti","White Rice","Dosakaya Pappu","Beetroot Tomato Rasam","Bisbele Bath","Kakarakaya (Bitter Gourd) Fry","Rajma Masala","Potato Chips","Dahi Vada","Dosakaya Tomato Chutney","Ghee + Podi"],"s":["Aloo Samosa 1 Big Pc","Tomato Sauce, Salt Mirchi","Ginger Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Pulka","White Rice","Dal Makhani","Kadamba Sambar","Mushroom Biryani","Cluster Beans Coconut Fry","Aloo Mutter Curry","Thick Curd","Banana Fruit","Ginger Pickle","Milk + Cofee Powder"]},{"b":["Pesarattu Thin 2 Pcs Std Size","Tomato Suji Upma","Coconut Chutney","Ginger Chutney","White Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Masala Onion Omlet (Non-Veg)"],"l":["Onions & Lemon Salad","Palak Roti","White Rice","Amaranthus Dal","Pachi Pulusu","Bhagara Rice","Kadai Chicken","Kadai Paneer","Vegetable Jalfrezi","Papad","Butter Milk","Fresh Vegetable Chutney","Semiya Sabhudhana Kheer (4), Double ka Meeta (18)"],"s":["Bhelpuri","Ginger Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Chapathi","White Rice","Tomato Dal","Garlic Rasam","Broken Wheat Rava Upma, Coconut Chutney","Bottle Guard Chana Dal Fry","Aloo Mutter Curry","Thick Curd","Pine Apple Cut Fruit","Lemon Pickle","Milk + Cofee Powder"]},{"b":["Medu Vada (Big size 3pcs, if not 4pcs)","Pav Bhaji","Sambar","Coconut Chutney","Brown Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk"],"l":["Carrot & Cucumber Salad","Pulka","White Rice","Ridge Gourd Dal","Drumstick Brinjal Sambar","Pudina Rice","Guthi Vankaya Curry","Kala Chana Masala","Finger Fryums","Lemon Water + Sabja Seeds","Potlakaya Perugu Chutney","Ghee + Podi"],"s":["Mysore Bonda 2 Pcs Std Size (Less Oily)","Coconut Chutney","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Roti","White Rice","Dal Fry","Beetroot Tomato Rasam","Veg Manchurian, Noodles, Tomato Sauce","Dhaba Style Egg Curry (Non-Veg)","Rajma Masala","Thick Curd","Green Grapes","Gongura Fresh Chutney","Milk + Cofee Powder"]},{"b":["Poori (3 pcs standard size)","Rice Rava Upma (Dry)","Aloo Basin Chutney","Dal Chutney","Brown Bread+Butter+Jam","Ragi Malt with Salt (1 Medium Glass)","Tea/Coffee/Milk","Boiled Egg (Non-Veg)"],"l":["Beetroot & Cucumber Salad","Chapathi","White Rice","Dal Tadka","Andhra Charu","Jeera Rice","Raw Banana Fry","Turnip Spinach Curry (Punjabi Style)","Papad","Lassi","Beerakaya Chutney","Carrot Halwa"],"s":["Sambar Vada 2 Pcs (Separate)","Masala Tea/Coffee/Milk"],"d":["Onions & Lemon Salad","Beetroot Chapathi","White Rice","Dal","Mix Veg Sambar","Chicken Tikka Masala (Non-Veg)","Paneer Lababdar (Veg)","Amritsari Chole","Thick Curd","Muskmelon Cut Fruit","Amla Pickle","Milk + Cofee Powder"]},{"b":["Uggani + Mirchi Bajji","Moong Dal Palak Tepla (Hand Made) 2 Pcs","Groundnut Chutney","Onion Tomato Chutney","Brown Bread+Butter+Jam","Ragi Malt with Salt (1 Medium Glass)","Tea/Coffee/Milk","Boiled Egg (Non-Veg)"],"l":["Carrot & Cucumber Salad","Pulka","White Rice","Mudda Pappu","Pachi Pulusu","Pulihora (Tamarind Rice)","Cauli Flower Fry","Chole Curry","Papad","Majjiga Pulusu","Avakaya (Mango Pickle)","Ghee + Podi"],"s":["Vada Pav 2 Pcs","Mint Sauce","Cold Badam Milk (1 Medium Glass)"],"d":["Beetroot & Carrot Salad","Roti","White Rice","Dal Maharani","Drumstick Sambar","Ghee + Podi + Idly, Coconut Chutney","Tomato Baingan Fry","Thick Curd","Banana","Red Chilli Pickle","Milk + Cofee Powder"]},{"b":["Shavige Bath","Aloo Paratha (2 Pcs Thin)","Mint Coriander Chutney","Thick Curd, Mango Pickle","White Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Egg Bhurji (Non-Veg)"],"l":["Onions & Lemon Salad","Chapathi","White Rice","Dal Makhani","Chicken Fry Piece Biryani/Paneer Fry Piece Biryani","Chicken Thick Gravy / Hyderabadi Mirchi Ka Salan","Onion Raitha","Tomato Rasam","Fryums","Mint Lemon Jal Jeera Drink (200 ml)","Fresh Gongura Chutney","Vanilla Ice Cream (Not Frozen Dessert)"],"s":["Dahi Papdi Chat","Onions","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Pulka","White Rice","Pesara Pappu","Radish Sambar","Karam Dosa (2 Pcs Thin), Coconut Chutney","Dondakaya Fry","Drumstick Tomato Curry","Thick Curd","Papaya Cut Fruit","Tomato Pickle","Milk + Cofee Powder"]},{"b":["Vegetable Moong Dal Kitchidi","Bhature - 3 Pcs Big","Peanut Chutney, Sambar","Chole Curry","Brown Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Masala Omlet (Non-Veg)"],"l":["Boiled Chana Salad with Onion & Tomato","Chapathi","White Rice","Palak Dal","Brinjal Sambar","Ghee Rice","French Beans Potato Fry","Ghobi Masala","Fryums","Butter Milk","Sorakaya Perugu Chutney, Ghee + Podi","Semiya Sabhudhana Kheer","Ghee + Podi"],"s":["Mexican Sweet Corn Salad","Lemon Sauce","Masala Tea/Coffee/Milk"],"d":["Onions & Lemon Salad","Methi Roti","White Rice","Dal Tadka","Jeera-Milagu Rasam","Bhagara Rice","Chettinad Chicken Curry (Non-Veg)","Paneer Green Peas Masala (Veg)","Snake Gourd Poriyal","Thick Curd","Water Melon Cut Fruit","Gongura Pickle","Milk + Cofee Powder"]},{"b":["Ghee Podi Dosa (2 Pcs Thin)","Pav Bhaji","Coconut Chutney, Sambar","Mint Chutney","White Bread+Butter+Jam","Ragi Malt with Salt (1 Medium Glass)","Tea/Coffee/Milk","Scrambled Egg (Non-Veg)"],"l":["Carrot & Cucumber Salad","Roti","White Rice","Amaranthus Dal","Beetroot Tomato Rasam","Bisbele Bath","Kakarakaya (Bitter Gourd) Fry","Rajma Masala","Kara Boondi","Dahi Vada","Dosakaya Tomato Chutney","Ghee + Podi"],"s":["Aloo Samosa 1 Big Pc","Tomato Sauce, Salt Mirchi","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Pulka","White Rice","Dal Makhani","Kadamba Sambar","Mushroom Biryani","French Beans Coconut Poriyal","Aloo Mutter Curry","Thick Curd","Banana","Tomato Pickle","Milk + Cofee Powder"]},{"b":["Methu Vada (Big size 3pcs, if not 4pcs)","Mix Veg Suji Bun 2 Pcs","Sambar","Coconut Chutney","Brown Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (Non-Veg)"],"l":["Onions & Lemon Salad","Palak Roti","White Rice","Gongura (Sorrel Leaves) Dal","Rasam","Vegetable Dum Pulav","Andhra Chicken Fry","Kaju Tomato Paneer Fry","Red Beans Curry","Trinagle Fryums","Butter Milk","Coriander + Tomato Chutney","Gulab Jamun"],"s":["Bandi Style Ragda Chat","Onion Small pieces","Ginger Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Chapathi","White Rice","Tomato Dal","Drumstick Sambar","Sooji Upma, Coconut Chutney","Bottle Guard Tomato Stir Fry","Soya Chunks Masala","Thick Curd","Green Grapes","Lemon Pickle","Milk + Cofee Powder"]},{"b":["Methi Poori (3 Pcs standard size)","Lemon Sevai","Aloo Mutter Curry (12), Chickpea Masala (26)","Coconut Chutney","White Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Masala Onion Omlet (Non-Veg)"],"l":["Carrot & Cucumber Salad","Pulka","White Rice","Sorrel Leaves Dal (Gongura Pappu)","Drumstick Brinjal Sambar","Pudina Rice","Guthi Vankaya Curry","Ridge Gourd Fry","Finger Fryums","Lemon Water + Sabja Seeds","Potlakaya Perugu Chutney","Ghee + Podi"],"s":["Boiled Peanuts with Onion/Tomato(12 )","Boiled Black Chana with Onion/Tomato (26)","Tea/Coffee/Milk"],"d":["Onions & Lemon Salad","Roti","White Rice","Dal Fry","Beetroot Tomato Rasam","Veg Manchuria, Noodles, Tomato Sauce","Black Channa Curry","Thick Curd","Banana","Gongura Fresh Chutney","Milk + Cofee Powder"]},{"b":["Uggani + Mirchi Bajji","Vegetable Daliya Kitchidi","Coconut Chutney","Mango Pickle","Brown Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (Non-Veg)"],"l":["Beetroot & Cucumber Salad","Chapathi","White Rice","Dal Tadka","Rasam","Jeera Rice","Raw Banana Fry","Red Rajma Masala","Papad","Butter Milk","Beerakaya Chutney","Moong Dal Payasam"],"s":["Aloo Bonda (Medium size 2 pc)","Coconut Chutney","Tea/Coffee/Milk"],"d":["Onions & Lemon Salad","Lacha Paratha","White Rice","Pesara Pappu","Mix Veg Sambar","Garlic Chicken Curry (Non-Veg)","Paneer Tikka Masala (Veg)","Tomato Peas Capsicum Masala","Thick Curd","Muskmelon Cut Fruit","Mango Pickle","Milk + Cofee Powder"]},{"b":["Mix Veg Utappam - 2 Pcs Std Size","Vegetable Poha","Peanut Chutney","Tomato Chutney","White Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Boiled Egg (Non-Veg)"],"l":["Carrot & Cucumber Salad","Pulka","White Rice","Mudda Pappu","Pachi Pulusu","Pulihora (Tamarind Rice)","Radish Tomato Stir Fry","Chole Curry","Papad","Majiga Pulusu","Avakaya (Mango Pickle)","Ghee + Podi"],"s":["Punugulu 8 Pcs Medium Size","Groundnut/Coconut Chutney","Cold Badam Milk 150 ml"],"d":["Beetroot & Carrot Salad","Roti","White Rice","Dal Maharani","Bendakaya (Bhindi) Pulusu","Vegetable Fried Rice, Gobhi Manchuria, Tomato Sauce","Cabbage Beans Poriyal","Thick Curd","Fruit Custard with Custard Apple","Red Chilli Pickle","Milk + Cofee Powder"]}],"spl":[{"b":["Shavige Bath","Paneer Paratha - 2 Pcs Thin","Peanut Chutney","Thick Curd, Mango Pickle","Brown Bread+Peanut Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Apple + Pomegranate Fresh Juice without Sugar","Cornflakes","Egg Bhurji (Non-Veg)","Raagi Malt (Veg)"],"l":["Onions & Lemon Salad","Chapathi","White Rice","Dal Fry","Chicken Dum Biryani/Paneer Dum Biryani","Chicken Thick Gravy / Hyderabadi Mirchi Ka Salan","Tomato Rasam","Onion Raitha","Triangular Fryums","Mint Lemon Jal Jeera Drink (200 ml)","Fresh Gongura Chutney","Vanilla Ice Cream (Not Frozen Dessert)","Gulab Jamun"],"s":["Cup Cake (Egg Less) 2 Pcs (1), Dahi Puri (8 Pcs), Onions (15, 29)","Masala Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Pulka","White Rice","Pesara Pappu","Radish Sambar","Ragi Idly, Groundnut Chutney","Dondakaya Stir Fry","Vegetable Kurma Gravy","Thick Curd","Papaya Cut Fruit","Tomato Pickle","Milk + Cofee Powder","Lemon Coriander Soup"]},{"b":["Ghee + Veg Pongal","Bhature - 2 Pcs Big","Groundnut Chutney, Sambar","Chole Curry","White Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Banana Milk Shake without Sugar","Cornflakes","Boiled Egg (Non-Veg)","Boiled Mixed Beans Salad (Veg)"],"l":["Boiled Chana Salad with Onion & Tomato","Chapathi","White Rice","Palak Dal","Brinjal Sambar","Tomato Rice","Pesara Punugulu Curry (Pakka Andhra Style)","Capsicum Tomato Masala","Fryums","Butter Milk","Sorakaya Perugu Chutney","Ghee + Podi","Jilebi"],"s":["Dry Maggi (Non-Sticky)","Tomato Sauce","Tea/Coffee/Milk"],"d":["Onions & Lemon Salad","Butter Methi Naan","White Rice","Pesara Pappu","Andhra Charu","Bhagara Rice","Hyderabadi Chicken Curry (Non-Veg)","Paneer Butter Masala (Veg)","Ladies Finger Boiled Fry","Thick Curd","Water Melon Cut Fruit","Radish Fresh Chutney","Milk + Cofee Powder","Sweet Corn Soup"]},{"b":["Onion Dosa (3), Masala Dosa (17) - 2 Pcs Std Size","Vada Pav","Coconut Chutney","Mint Chutney","Brown Bread+Peanut Butter+Jam","Ragi Malt with Salt (1 Medium Glass)","Tea/Coffee/Milk","Pomegranate Fresh Juice without Sugar","Chocos","Boiled Egg (Non-Veg)","Crunchy Soya Vegetable Salad (Veg)"],"l":["Carrot & Cucumber Salad","Roti","White Rice","Dosakaya Pappu","Beetroot Tomato Rasam","Bisbele Bath","Kakarakaya (Bitter Gourd) Fry","Rajma Masala","Potato Chips","Dahi Vada","Dosakaya Tomato Chutney","Ghee + Podi","Makkan Peda"],"s":["Aloo Samosa 1 Big Pc","Tomato Sauce, Salt Mirchi","Ginger Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Pulka","White Rice","Dal Makhani","Kadamba Sambar","Mushroom Biryani","Cluster Beans Coconut Fry","Aloo Mutter Curry","Thick Curd","Banana Fruit","Ginger Pickle","Milk + Cofee Powder","Brocolli Soup"]},{"b":["Pesarattu Thin 2 Pcs Std Size","Tomato Suji Upma","Coconut Chutney","Ginger Chutney","White Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Pineapple Fresh Juice without Sugar","Chocos","Masala Onion Omlet (Non-Veg)","Greek Yogurt Salad (Veg)"],"l":["Onions & Lemon Salad","Palak Roti","White Rice","Amaranthus Dal","Pachi Pulusu","Bhagara Rice","Kadai Chicken","Kadai Paneer","Vegetable Jalfrezi","Papad","Butter Milk","Fresh Vegetable Chutney","Semiya Sabhudhana Kheer (4), Double ka Meeta (18)"],"s":["Bhelpuri","Ginger Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Chapathi","White Rice","Tomato Dal","Garlic Rasam","Broken Wheat Rava Upma, Coconut Chutney","Bottle Guard Chana Dal Fry","Aloo Mutter Curry","Thick Curd","Pine Apple Cut Fruit","Lemon Pickle","Milk + Cofee Powder","Tomato Soup with Roasted Bread"]},{"b":["Medu Vada (Big size 3pcs, if not 4pcs)","Pav Bhaji","Sambar","Coconut Chutney","Brown Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Papaya Fresh Juice without Sugar","Cornflakes"],"l":["Carrot & Cucumber Salad","Pulka","White Rice","Ridge Gourd Dal","Drumstick Brinjal Sambar","Pudina Rice","Guthi Vankaya Curry","Kala Chana Masala","Finger Fryums","Lemon Water + Sabja Seeds","Potlakaya Perugu Chutney","Ghee + Podi","Mothichoor Laddu"],"s":["Mysore Bonda 2 Pcs Std Size (Less Oily)","Coconut Chutney","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Roti","White Rice","Dal Fry","Beetroot Tomato Rasam","Veg Manchurian, Noodles, Tomato Sauce","Chicken Tikka Fry/Malabar Fish Fry (NV), Paneer Tikka/Chilli Babycorn (Veg)","Dhaba Style Egg Curry (Special Non-Veg), Paneer Bhurji (Special Veg)","Rajma Masala","Thick Curd","Green Grapes","Gongura Fresh Chutney","Milk + Cofee Powder","Creamy Mushroom Soup"]},{"b":["Poori (3 pcs standard size)","Rice Rava Upma (Dry)","Aloo Basin Chutney","Dal Chutney","Brown Bread+Peanut Butter+Jam","Ragi Malt with Salt (1 Medium Glass)","Tea/Coffee/Milk","Grapes Fresh Juice with Light Sugar","Museli","Boiled Egg (Non-Veg)","Boiled Chick Peas Salad (Veg)"],"l":["Beetroot & Cucumber Salad","Chapathi","White Rice","Dal Tadka","Andhra Charu","Jeera Rice","Raw Banana Fry","Turnip Spinach Curry (Punjabi Style)","Papad","Lassi","Beerakaya Chutney","Carrot Halwa"],"s":["Sambar Vada 2 Pcs (Separate)","Masala Tea/Coffee/Milk"],"d":["Onions & Lemon Salad","Beetroot Chapathi","White Rice","Dal","Mix Veg Sambar","Chicken Tikka Masala (Non-Veg)","Paneer Lababdar (Veg)","Amritsari Chole","Thick Curd","Muskmelon Cut Fruit","Amla Pickle","Milk + Cofee Powder","Mix Veg Raagi Soup"]},{"b":["Uggani + Mirchi Bajji","Moong Dal Palak Tepla (Hand Made) 2 Pcs","Groundnut Chutney","Onion Tomato Chutney","Brown Bread+Peanut Butter+Jam","Ragi Malt with Salt (1 Medium Glass)","Tea/Coffee/Milk","Mosambi Fresh Juice without Sugar","Cornflakes","Boiled Egg (Non-Veg)","Boiled Peanut Sundal (Veg)"],"l":["Carrot & Cucumber Salad","Pulka","White Rice","Mudda Pappu","Pachi Pulusu","Pulihora (Tamarind Rice)","Cauli Flower Tomato Stir Fry","Chole Curry","Papad","Majjiga Pulusu","Avakaya (Mango Pickle)","Ghee + Podi","Chocolate Cake (Egg Less)"],"s":["Vada Pav 2 Pcs","Mint Sauce","Cold Badam Milk 150 ml"],"d":["Beetroot & Carrot Salad","Roti","White Rice","Dal Maharani","Drumstick Sambar","Ghee + Podi + Idly, Coconut Chutney","Tomato Baingan Fry","Thick Curd","Banana","Red Chilli Pickle","Milk + Cofee Powder","Veg Manchow Soup"]},{"b":["Shavige Bath","Aloo Paratha (2 Pcs Thin)","Mint Coriander Chutney","Thick Curd, Mango Pickle","White Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Apple + Pomegranate Fresh Juice without Sugar","Museli","Egg Bhurji (Non-Veg)","Ragi Malt (Veg)"],"l":["Onions & Lemon Salad","Chapathi","White Rice","Dal Makhani","Chicken Fry Piece Biryani/Paneer Fry Piece Biryani","Chicken Thick Gravy / Hyderabadi Mirchi Ka Salan","Onion Raitha","Tomato Rasam","Fryums","Mint Lemon Jal Jeera Drink (200 ml)","Fresh Gongura Chutney","Vanilla Ice Cream (Not Frozen Dessert)","Gajar Ka Halwa"],"s":["Dahi Papdi Chat","Onions","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Pulka","White Rice","Pesara Pappu","Radish Sambar","Karam Dosa (2 Pcs Thin), Coconut Chutney","Dondakaya Fry","Drumstick Tomato Curry","Thick Curd","Papaya Cut Fruit","Tomato Pickle","Milk + Cofee Powder","Lemon Coriander Soup"]},{"b":["Vegetable Moong Dal Kitchidi","Bhature - 3 Pcs Big","Peanut Chutney, Sambar","Chole Curry","Brown Bread+Peanut Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Cold Badam Milk without Sugar","Museli","Masala Omlet (Non-Veg)","Boiled Red Beans Salad (Veg)"],"l":["Boiled Chana Salad with Onion & Tomato","Chapathi","White Rice","Palak Dal","Brinjal Sambar","Ghee Rice","French Beans Potato Fry","Ghobi Masala","Fryums","Butter Milk","Sorakaya Perugu Chutney, Ghee + Podi","Ghee + Podi","Semiya Sabhudhana Kheer"],"s":["Mexican Sweet Corn Salad","Lemon Sauce","Masala Tea/Coffee/Milk"],"d":["Onions & Lemon Salad","Butter Methi Naan","White Rice","Dal Tadka","Jeera-Milagu Rasam","Bhagara Rice","Chettinad Chicken Curry (Non-Veg)","Paneer Green Peas Masala (Veg)","Snake Gourd Poriyal","Thick Curd","Water Melon Cut Fruit","Gongura Pickle","Milk + Cofee Powder","Mix Veg Raagi Soup"]},{"b":["Ghee Podi Dosa (2 Pcs Thin)","Pav Bhaji","Coconut Chutney, Sambar","Mint Chutney","White Bread+Butter+Jam","Ragi Malt with Salt (1 Medium Glass)","Tea/Coffee/Milk","Pomegranate Fresh Juice with Light Sugar","Museli","Scrambled Egg (Non-Veg)","Boiled Soya Bean Salad (Veg)"],"l":["Carrot & Cucumber Salad","Roti","White Rice","Amaranthus Dal","Beetroot Tomato Rasam","Bisbele Bath","Kakarakaya (Bitter Gourd) Fry","Rajma Masala","Kara Boondi","Dahi Vada","Dosakaya Tomato Chutney","Ghee + Podi","Kalakand"],"s":["Aloo Samosa 1 Big Pc","Tomato Sauce, Salt Mirchi","Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Pulka","White Rice","Dal Makhani","Kadamba Sambar","Mushroom Biryani","French Beans Coconut Poriyal","Aloo Mutter Curry","Thick Curd","Banana","Tomato Pickle","Milk + Cofee Powder","Brocolli Soup"]},{"b":["Methu Vada (Big size 3pcs, if not 4pcs)","Mix Veg Suji Bun","Sambar","Coconut Chutney","Brown Bread+Peanut Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Muskmelon Fresh Juice without Sugar","Chocos","Boiled Egg (Non-Veg)","Boiled Chick Peas Salad (Veg)"],"l":["Onions & Lemon Salad","Palak Roti","White Rice","Gongura (Sorrel Leaves) Dal","Rasam","Vegetable Dum Pulav","Andhra Chicken Fry","Kaju Tomato Paneer Fry","Red Beans Curry","Trinagle Fryums","Butter Milk","Coriander + Tomato Chutney","Gulab Jamun"],"s":["Bandi Style Ragda Chat","Onion Small pieces","Ginger Tea/Coffee/Milk"],"d":["Beetroot & Carrot Salad","Chapathi","White Rice","Tomato Dal","Drumstick Sambar","Sooji Upma, Coconut Chutney","Bottle Guard Tomato Stir Fry","Soya Chunks Masala","Thick Curd","Green Grapes","Lemon Pickle","Milk + Cofee Powder","Tomato Soup with Roasted Bread"]},{"b":["Methi Poori (3 Pcs standard size)","Lemon Sevai","Aloo Mutter Curry (12), Chickpea Masala (26)","Coconut Chutney","White Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Grapes Fresh Juice without sugar","Cornflakes","Masala Onion Omlet (Non-Veg)","Boiled Chickpeas Salad (Veg)"],"l":["Carrot & Cucumber Salad","Pulka","White Rice","Sorrel Leaves Dal (Gongura Pappu)","Drumstick Brinjal Sambar","Pudina Rice","Guthi Vankaya Curry","Ridge Gourd Fry","Finger Fryums","Lemon Water + Sabja Seeds","Potlakaya Perugu Chutney","Ghee + Podi","Shahi Ki Tukda"],"s":["Boiled Peanuts with Onion/Tomato(12 )","Boiled Black Chana with Onion/Tomato (26)","Tea/Coffee/Milk"],"d":["Onions & Lemon Salad","Roti","White Rice","Dal Fry","Beetroot Tomato Rasam","Veg Manchuria, Noodles, Tomato Sauce","Chicken 65 / Andhra Fish Fry (NV), Paneer 65 (Veg)","Black Channa Curry","Thick Curd","Banana","Gongura Fresh Chutney","Milk + Cofee Powder","Creamy Mushroom Soup"]},{"b":["Uggani + Mirchi Bajji","Vegetable Daliya Kitchidi","Coconut Chutney","Mango Pickle","Brown Bread+Peanut Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Sweet Lime + Pineapple Fresh Juice without sugar","Museli","Boiled Egg (Non-Veg)","Boiled Peanut Sundal (Veg)"],"l":["Beetroot & Cucumber Salad","Chapathi","White Rice","Dal Tadka","Rasam","Jeera Rice","Raw Banana Fry","Red Rajma Masala","Papad","Butter Milk","Beerakaya Chutney","Moong Dal Payasam"],"s":["Aloo Bonda (Medium size 2 pc)","Coconut Chutney","Tea/Coffee/Milk"],"d":["Onions & Lemon Salad","Lacha Paratha","White Rice","Pesara Pappu","Mix Veg Sambar","Garlic Chicken Curry (Non-Veg)","Paneer Tikka Masala (Veg)","Tomato Peas Capsicum Masala","Thick Curd","Muskmelon Cut Fruit","Mango Pickle","Milk + Cofee Powder","Sweet Corn Soup"]},{"b":["Mix Veg Utappam - 2 Pcs Std Size","Vegetable Poha","Peanut Chutney","Tomato Chutney","White Bread+Butter+Jam","Sprouts (1 small cup)","Tea/Coffee/Milk","Watermelon & Pomegranate Juice with Light Sugar","Chocos","Boiled Egg (Non-Veg)","Sweet Potato Salad (Veg)"],"l":["Carrot & Cucumber Salad","Pulka","White Rice","Mudda Pappu","Pachi Pulusu","Pulihora (Tamarind Rice)","Radish Tomato Stir Fry","Chole Curry","Papad","Majiga Pulusu","Avakaya (Mango Pickle)","Ghee + Podi","Carrot Halwa"],"s":["Punugulu 8 Pcs Medium Size","Groundnut/Coconut Chutney","Cold Badam Milk 150 ml"],"d":["Beetroot & Carrot Salad","Roti","White Rice","Dal Maharani","Bendakaya (Bhindi) Pulusu","Vegetable Fried Rice, Gobhi Manchuria, Tomato Sauce","Cabbage Beans Poriyal","Thick Curd","Fruit Custard with Custard Apple","Red Chilli Pickle","Milk + Cofee Powder","Red Lentil Soup"]}]}};
+/* Intro logo reveal */
+const intro=$('intro');document.body.classList.add('lock');
+const endIntro=()=>{intro.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>intro.remove(),1000);setTimeout(showAd,1800)};
+setTimeout(endIntro,4300);$('skip').onclick=endIntro;
+
+/* Mess menu */
+let H='LH',T='reg',D=(()=>{const n=new Date();return n.getFullYear()==2026&&n.getMonth()==10?n.getDate():1})();
+const MEALS=[['b','🌅 Breakfast'],['l','🍛 Lunch'],['s','☕ Snacks'],['d','🌙 Dinner']];
+function renderMess(){
+  const day=MENU[H][T][(D-1)%14];
+  document.querySelectorAll('#hostelSeg button').forEach(b=>b.classList.toggle('on',b.dataset.h==H));
+  document.querySelectorAll('#typeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t==T));
+  $('days').innerHTML=Array.from({length:30},(_,i)=>{const d=i+1,w=new Date(2026,10,d).toLocaleDateString('en',{weekday:'short'});return `<button data-d="${d}" class="${d==D?'on':''}"><small>${w}</small>${d}</button>`}).join('');
+  const on=$('days').querySelector('.on');$('days').scrollLeft=on.offsetLeft-$('days').clientWidth/2+27;
+  $('mhead').innerHTML=`<span>${H=='LH'?'Girls Hostel (LH)':'Boys Hostel (MH)'}</span> · ${T=='reg'?'Veg & Non-Veg':'Special'} · ${new Date(2026,10,D).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}`;
+  $('mgrid').innerHTML=MEALS.map(([k,t])=>`<div class="mcard"><h3>${t}</h3><ul>${day[k].map(x=>`<li class="${/\((NV|N|HV)\)|non-?veg/i.test(x)?'nv':/\(veg\)/i.test(x)?'vg':''}">${esc(x)}</li>`).join('')}</ul></div>`).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#hostelSeg button,#typeSeg button,#days button');if(!b)return;
+  if(b.dataset.h)H=b.dataset.h;if(b.dataset.t)T=b.dataset.t;if(b.dataset.d)D=+b.dataset.d;renderMess()});
+renderMess();
+
+/* Lightbox with zoom in / out, wheel, double-click and drag */
+const lb=$('lb'),lbi=lb.querySelector('img');let z=1,px=0,py=0,drag=null;
+const applyZ=()=>{lbi.style.transform=`translate(${px}px,${py}px) scale(${z})`};
+const setZ=v=>{z=Math.min(5,Math.max(1,v));if(z==1)px=py=0;applyZ()};
+const closeLb=()=>{lb.style.display='none'};
+document.addEventListener('click',e=>{
+  const zz=e.target.closest('[data-z]');
+  if(zz){const a=zz.dataset.z;a=='x'?closeLb():setZ(a=='0'?1:z+(a=='1'?.6:-.6));return}
+  const i=e.target.closest('[data-zoom]');
+  if(i){lbi.src=i.src;z=1;px=py=0;applyZ();lbi.style.animation='none';lbi.offsetWidth;lbi.style.animation='';lb.style.display='flex'}
+  else if(e.target===lb)closeLb()});
+lb.addEventListener('wheel',e=>{e.preventDefault();setZ(z+(e.deltaY<0?.3:-.3))},{passive:false});
+lbi.addEventListener('dblclick',()=>setZ(z>1?1:2.5));
+lbi.addEventListener('pointerdown',e=>{if(z>1){drag={x:e.clientX-px,y:e.clientY-py};lbi.setPointerCapture(e.pointerId)}});
+lbi.addEventListener('pointermove',e=>{if(drag){px=e.clientX-drag.x;py=e.clientY-drag.y;applyZ()}});
+lbi.addEventListener('pointerup',()=>drag=null);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();if(e.key==='+')setZ(z+.6);if(e.key==='-')setZ(z-.6)});
+
+/* 3D effects: hero logo tilt, card tilt, scroll zoom, 3D reveal */
+const hero=document.querySelector('.hero'),l3=$('logo3d'),hw=hero.querySelector('.wrap');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;l3.style.transform=`rotateY(${x*35}deg) rotateX(${-y*35}deg)`});
+hero.addEventListener('pointerleave',()=>l3.style.transform='');
+addEventListener('scroll',()=>{const s=Math.min(scrollY/500,1);hw.style.transform=`scale(${1-s*.2})`;hw.style.opacity=1-s*.7},{passive:true});
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.ph,.mcard,.fact,.adp');if(!c||!HOVER)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`});
+document.addEventListener('pointerout',e=>{const c=e.target.closest('.card,.ph,.mcard,.fact,.adp');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.06});
+document.querySelectorAll('section .wrap').forEach(s=>{s.classList.add('rv');io.observe(s)});
+setTimeout(()=>document.querySelectorAll('.rv').forEach(s=>s.classList.add('in')),8000);
+
+const HOVER=matchMedia('(hover:hover)').matches;
+const nl=$('navlinks');
+$('burger').onclick=()=>{nl.classList.toggle('open');$('burger').textContent=nl.classList.contains('open')?'✕':'☰'};
+nl.addEventListener('click',e=>{if(e.target.closest('a')){nl.classList.remove('open');$('burger').textContent='☰'}});
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';$('top').classList.toggle('show',scrollY>500)},{passive:true});
+$('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)nl.querySelectorAll('a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')=='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+
+/* ===== Shawarma Hub pop-up ad ===== */
+const adEl=$('ad'),chip=$('adchip');
+(()=>{const fx=$('adfx'),E=['🌯','🍋','🌶️','🧅','🍗','🥙','🌿','🍅'];
+ for(let i=0;i<20;i++){const s=document.createElement('span');
+  if(i%3==2){s.className='sp';s.style.cssText=`left:${Math.random()*100}%;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*4}s`}
+  else{s.textContent=E[i%E.length];s.style.cssText=`left:${Math.random()*96}%;font-size:${20+Math.random()*26}px;animation-duration:${6+Math.random()*6}s;animation-delay:${Math.random()*6}s`}
+  fx.appendChild(s)}})();
+function showAd(){try{if(sessionStorage.getItem('adSeen'))return chip.classList.add('show')}catch(_){}
+ openAd()}
+function openAd(){adEl.classList.add('show');adEl.setAttribute('aria-hidden','false');document.body.classList.add('lock')}
+function closeAd(){adEl.classList.remove('show');adEl.setAttribute('aria-hidden','true');document.body.classList.remove('lock');chip.classList.add('show');try{sessionStorage.setItem('adSeen','1')}catch(_){}}
+$('adx').onclick=closeAd;chip.onclick=openAd;
+adEl.addEventListener('click',e=>{if(e.target===adEl)closeAd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&adEl.classList.contains('show'))closeAd()});
+
+/* ===== Background music ===== */
+const bgm=$('bgm'),mbtn=$('music'),VOL=.32;let want=true,started=false,fadeT,vp=0;
+try{want=sessionStorage.getItem('musicOff')!=='1'}catch(_){}
+bgm.volume=0;
+const fade=(to,ms=1500,done)=>{clearInterval(fadeT);const from=bgm.volume,s=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-s)/ms);bgm.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k==1){clearInterval(fadeT);done&&done()}},50)};
+const setUI=()=>{const on=!bgm.paused;mbtn.classList.toggle('on',on);mbtn.title=on?'Mute music':'Play music'};
+function playM(){return bgm.play().then(()=>{started=true;fade(VOL);setUI()}).catch(setUI)}
+function pauseM(){fade(0,600,()=>{bgm.pause();setUI()})}
+mbtn.addEventListener('click',()=>{if(bgm.paused){want=true;try{sessionStorage.removeItem('musicOff')}catch(_){}playM()}else{want=false;try{sessionStorage.setItem('musicOff','1')}catch(_){}pauseM()}});
+['pointerdown','keydown','touchend'].forEach(n=>document.addEventListener(n,e=>{if(started||!want||(e.target.closest&&e.target.closest('#music')))return;playM()},true));
+if(want)playM();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm.pause();setUI()}else if(want&&started&&!vp)playM()});
+document.addEventListener('play',e=>{if(e.target.closest&&e.target.closest('#vids')){vp++;if(!bgm.paused)fade(0,500,()=>{bgm.pause();setUI()})}},true);
+document.addEventListener('pause',e=>{if(e.target.closest&&e.target.closest('#vids')){vp=Math.max(0,vp-1);if(!vp&&want&&started)playM()}},true);
+
+/* ===== Drone video (plain) + 3D tour launcher ===== */
+new IntersectionObserver(es=>es.forEach(x=>{x.isIntersecting?x.target.play().catch(()=>{}):x.target.pause()}),{threshold:.3}).observe($('droneV'));
+const tourEl=$('tour3d'),TOUR_URL='campus-tour/index.html?noabout=1&tour=0&auto=1';
+$('tourgo').onclick=()=>{
+  if(location.protocol==='file:'){$('tourmsg').innerHTML='⚠️ The 3D tour needs the site to be hosted online (or open it through a local server, e.g. run <code>python3 -m http.server</code> inside the site folder). It can\'t load when <b>index.html</b> is opened directly from a file.';return}
+  const f=document.createElement('iframe');f.src=TOUR_URL;f.title='VIT-AP 3D campus tour';f.allow='fullscreen';tourEl.appendChild(f);
+  $('tourcover').style.display='none';$('tfs').style.display='flex'};
+$('tfs').onclick=()=>{const r=tourEl.requestFullscreen||tourEl.webkitRequestFullscreen;r?r.call(tourEl):window.open(TOUR_URL,'_blank')};
+
+/* Colour Hunt countdown (ends Dec 13, 2026, 11:59 PM IST) */
+const end=new Date('2026-12-13T23:59:59+05:30').getTime();
+function tick(){
+  let d=end-Date.now();
+  if(d<=0){$('count').innerHTML='<b style="color:#ff6b73">Registration closed</b>';return}
+  const v=[['Days',864e5],['Hours',36e5],['Mins',6e4],['Secs',1e3]];
+  $('count').innerHTML='<small style="align-self:center;margin-right:4px">Ends in</small>'+v.map(([l,m])=>{const n=Math.floor(d/m);d-=n*m;return `<div><b>${String(n).padStart(2,'0')}</b><small>${l}</small></div>`}).join('');
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
